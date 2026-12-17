@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-razafimahatratra",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Portfolio de Razafimahatratra Livanirina Bernardin — Développeur Fullstack Web/Mobile, DevOps & IA",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

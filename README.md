@@ -1,0 +1,39 @@
+# Portfolio — Razafimahatratra Livanirina Bernardin
+
+Développeur Fullstack Web/Mobile, DevOps & IA. Migration du site HTML/CSS/JS vers **Next.js 16 (App Router) + TypeScript**.
+
+## Démarrer
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+## Structure
+
+```
+src/
+├── app/          layout.tsx, page.tsx, globals.css, icon.svg, robots.ts, sitemap.ts
+├── components/   sections (serveur) + éléments interactifs (client)
+├── data/         tout le contenu : about, skills, experience, projects, certifications…
+├── hooks/        useReducedMotion
+└── lib/          utilitaires (cx, URL du site)
+public/assets/    images et CV (PDF)
+```
+
+- **Modifier un texte** : éditez `src/data/*.ts` (le gras s'écrit `**comme ceci**`). Section À propos : `src/data/about.ts`.
+- **Couleurs / typographies** : variables CSS en tête de `src/app/globals.css`.
+- **CV** : remplacez `public/assets/CV-Razafimahatratra-Livanirina-Bernardin.pdf`.
+- Les sections sont des composants serveur ; seuls le hero animé, la navigation, la visionneuse, la lightbox et le formulaire sont des composants client.
+- Polices auto-hébergées (`@fontsource`) et Font Awesome via npm : aucune dépendance à un CDN.
+
+## Déployer sur Vercel
+
+Importez le dépôt : Next.js est détecté automatiquement, aucun réglage requis.
+Optionnel : définir `NEXT_PUBLIC_SITE_URL` (voir `.env.example`) pour les balises Open Graph et le sitemap.
+
+## Notes
+
+- Formulaire de contact : lien `mailto:` côté client, sans serveur.
+- Respecte `prefers-reduced-motion` ; navigation clavier (onglets, lightbox avec piège de focus).
