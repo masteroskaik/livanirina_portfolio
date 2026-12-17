@@ -86,7 +86,7 @@ export const heroCode: CodeToken[][] = [
   [
     { text: "  projets", cls: "n" },
     { text: ": ", cls: "p" },
-    { text: "5", cls: "n" },
+    { text: "4", cls: "n" },
     { text: ",", cls: "p" },
   ],
   [
@@ -104,7 +104,7 @@ export const heroCode: CodeToken[][] = [
 ];
 
 export const heroStats = [
-  { value: 5, suffix: "", label: "projets, web, mobile, IA et cybersécurité" },
+  { value: 4, suffix: "", label: "projets, web, mobile, IA et cybersécurité" },
   { value: 243, suffix: "", label: "tests automatisés — Agent 4617" },
   { value: 460, suffix: "", label: "étudiants gérés en production — AGRO PASS" },
 ];
