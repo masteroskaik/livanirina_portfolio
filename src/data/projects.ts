@@ -2,8 +2,8 @@ import type { Project, Shot } from "./types";
 
 export const projectsSection = {
   kicker: "// projets",
-  title: "Cinq projets, de la cybersécurité à l’IA appliquée",
-  sub: "Une plateforme de Cyber Threat Intelligence, un agent IA de veille emploi, une mission freelance réelle, un assistant mobile et un projet d’école — chacun mené du cahier des charges à la mise en service.",
+  title: "Quatre projets, de la cybersécurité à l'IA appliquée",
+  sub: "Une plateforme de Cyber Threat Intelligence, un agent IA de veille emploi, une mission freelance réelle et un assistant mobile — chacun mené du cahier des charges à la mise en service.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -295,40 +295,6 @@ export const projects: Project[] = [
           caption: "Algora AI — écran de lancement",
         },
       ],
-    },
-  },
-  {
-    id: "project-eni",
-    tag: "Projet d’école · ENI Fianarantsoa",
-    name: "Catalogue ENI",
-    lead: "Module de gestion des matières au sein d’une application mobile de groupe (Master 1) — module Gp5-1, développé en binôme sur la partie backend et données.",
-    points: [
-      "Création, modification, suppression et consultation des matières : code, coefficient, volume horaire, semestre, niveau, parcours, enseignant.",
-      "Backend Node.js connecté à une base PostgreSQL serverless (Neon), avec import des données pédagogiques de l’ENI (L1 à M2) depuis un fichier JSON.",
-      "Recherche multi-critères (nom ou code, niveau, parcours, semestre, professeur) et navigation par niveau, parcours et semestre.",
-      "Deux profils — administrateur avec accès complet, utilisateur en consultation seule — avec contrôle des droits.",
-    ],
-    stack: ["Flutter", "Node.js", "Neon (PostgreSQL)", "API REST"],
-    link: {
-      href: "https://github.com/masteroskaik/gp5_matieres",
-      label: "github.com/masteroskaik/gp5_matieres",
-      icon: "fa-brands fa-github",
-    },
-    media: {
-      kind: "schema",
-      schema: {
-        icon: "fa-solid fa-database",
-        title: "matieres.sql",
-        head: ["code", "coefficient", "volume_h", "semestre"],
-        rows: [
-          ["ALG301", "3", "60h", "S5"],
-          ["IA210", "4", "75h", "S3"],
-          ["BDD115", "2", "45h", "S2"],
-        ],
-        dimRow: ["…", "…", "…", "…"],
-        footIcon: "fa-solid fa-layer-group",
-        foot: "niveau · parcours · enseignant",
-      },
     },
   },
 ];
