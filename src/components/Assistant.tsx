@@ -50,8 +50,11 @@ export function Assistant() {
     setBusy(true);
     const patch = (content: string, sources?: string[]) =>
       setMsgs((m) => [...m.slice(0, -1), { role: "assistant", content, sources }]);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 45_000);
     try {
       const res = await fetch("/api/assistant", {
+        signal: ctrl.signal,
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
@@ -78,8 +81,9 @@ export function Assistant() {
         }
       }
     } catch {
-      patch("Connexion impossible. Réessayez dans un instant.");
+      patch("La réponse prend trop de temps ou la connexion a été coupée. Vous pouvez réessayer.");
     } finally {
+      clearTimeout(timer);
       setBusy(false);
     }
   }

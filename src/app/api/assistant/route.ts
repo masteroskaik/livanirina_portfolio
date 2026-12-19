@@ -54,24 +54,26 @@ export async function POST(req: Request) {
       : "(aucun extrait pertinent)";
     titles = [...new Set(docs.map((d) => d.metadata.title as string))];
 
+    const modelName = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
     const model = new ChatGroq({
       apiKey: key,
-      model: process.env.GROQ_MODEL ?? "openai/gpt-oss-120b",
+      model: modelName,
       temperature: 0.2,
       maxTokens: 1500,
-      reasoningEffort: "low",
+      // Le réglage de raisonnement n'existe que sur les modèles « gpt-oss » : ailleurs, Groq le refuse.
+      ...(/gpt-oss/i.test(modelName) ? { reasoningEffort: "low" as const } : {}),
     });
     const history = msgs.slice(0, -1).map((m) => (m.role === "user" ? new HumanMessage(m.content) : new AIMessage(m.content)));
     stream = await model.stream([
       new SystemMessage(`${SYSTEM}\n\nEXTRAITS :\n${context}`),
       ...history,
       new HumanMessage(last.content),
-    ]);
+    ], { signal: AbortSignal.timeout(25_000) });
   } catch (err) {
     // Détail dans les journaux Vercel uniquement ; jamais la clé ni le message brut côté visiteur.
     console.error("[assistant]", err instanceof Error ? `${err.name}: ${err.message}` : err);
     const msg = err instanceof Error ? err.message : "";
-    const text = /model|decommission|not found|404/i.test(msg)
+    const text = /decommission|does not exist|model_not_found|not found|404/i.test(msg)
       ? "Le modèle configuré n’est plus disponible. Le propriétaire du site doit mettre à jour GROQ_MODEL."
       : /401|invalid api key|unauthorized/i.test(msg)
         ? "La clé d’accès du service est invalide. Le propriétaire du site doit vérifier GROQ_API_KEY."
@@ -93,8 +95,13 @@ export async function POST(req: Request) {
           if (titles.length) c.enqueue(enc.encode(`\n\u241E${JSON.stringify(titles)}`));
         } catch {
           c.enqueue(enc.encode("\n\n(Le service est momentanément indisponible.)"));
+        } finally {
+          try {
+            c.close();
+          } catch {
+            /* déjà fermé */
+          }
         }
-        c.close();
       },
     }),
     { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } },

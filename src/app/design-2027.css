@@ -389,3 +389,61 @@ a{ text-decoration-color: var(--cyan); }
 .ai-table th{ background: rgba(0,166,166,.14); }
 .ai-dots i{ background: var(--cyan-deep); }
 .ai-md pre{ background: #0E1E25; }
+
+/* ---------- bulle de l'assistant un peu plus grande ---------- */
+.ai-fab svg{ width: 25px; height: 25px; }
+.ai-fab{ padding: 15px 22px 15px 18px; font-size: 15px; }
+
+/* =========================================================
+   MOBILE (≤ 760 px) : plus de contenu coupé, menu complet, chat plein écran
+   ========================================================= */
+@media (max-width: 760px){
+  html, body{ overflow-x: hidden; }
+
+  /* barre flottante : plus de transform (il piégeait le menu plein écran dans la pastille) */
+  .site-nav{ left: 12px; right: 12px; width: auto; top: 10px; transform: none; }
+  .nav-inner{ height: 60px; padding: 0 12px 0 20px; }
+  .nav-links{
+    inset: 78px 12px 12px 12px;
+    padding: 14px 24px 24px;
+    gap: 0;
+    background: rgba(255,255,255,.98);
+    border: 1px solid var(--line); border-radius: 26px;
+    box-shadow: 0 30px 60px -20px rgba(10,50,60,.45);
+  }
+  .nav-links a{ font-size: 19px; font-weight: 500; padding: 18px 0; color: var(--text); }
+  .nav-links a::after{ display: none; }
+
+  /* accueil : le texte et les boutons ne débordent plus */
+  .hero-inner{ grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero-copy, .hero-visual{ min-width: 0; max-width: 100%; }
+  .hero-name{ font-size: clamp(28px, 9.2vw, 44px); letter-spacing: -.05em; overflow-wrap: anywhere; }
+  .hero-hello{ font-size: 17px; }
+  .hero-bio{ max-width: 100%; }
+  .hero-actions{ flex-wrap: wrap; }
+  .hero-actions .btn{ flex: 1 1 100%; justify-content: center; }
+  .hero-stats{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stat{ padding: 12px; }
+  .stat-label{ font-size: 11px; }
+  .terminal{ transform: none; }
+  .terminal-body{ font-size: 11.5px; }
+  .marquee span{ font-size: 24px; }
+  .section-head h2{ font-size: clamp(30px, 9vw, 44px); overflow-wrap: anywhere; }
+  .container{ padding-left: 20px; padding-right: 20px; }
+
+  /* bulle d'assistant */
+  .ai-fab{ right: 16px; bottom: 16px; padding: 18px; }
+  .ai-fab svg{ width: 28px; height: 28px; }
+
+  /* fenêtre de chat : 100 % de l'écran */
+  .ai-panel{ inset: 0; right: 0; bottom: 0; width: 100%; height: 100dvh; max-height: none; border-radius: 0; border: 0; }
+  .ai-fab[aria-expanded="true"]{ display: none; }
+  .ai-form{ padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .ai-form input{ font-size: 16px; }
+  .ai-head{ padding-top: calc(16px + env(safe-area-inset-top)); }
+  .ai-head small{ display: none; }
+}
+@media (max-width: 760px){
+  .nav-links{ transform: translateX(115%); visibility: hidden; transition: transform var(--dur-m) var(--ease), visibility 0s linear var(--dur-m); }
+  .nav-links.open{ transform: none; visibility: visible; transition: transform var(--dur-m) var(--ease), visibility 0s; }
+}

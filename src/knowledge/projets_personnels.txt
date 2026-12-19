@@ -1,0 +1,17 @@
+Autres projets personnels de Razafimahatratra Livanirina Bernardin
+
+NOMIA (2023) — application de paroles pour la chorale de l'ENS
+Première application mobile de Livanirina, pour la chorale de l'ENS : une application de paroles qui contient les textes de toutes les chansons. Réalisée avec HTML, CSS, JavaScript et Capacitor, pour transformer une interface web en application mobile.
+
+Ny Teny (2025) — jeu de réflexion
+Jeu de réflexion en malgache : il faut relier des lettres pour trouver des mots. Un lien de jeu existe ; une page de téléchargement peut être créée.
+
+Kinga Download (en cours) — gestionnaire de téléchargements
+Logiciel de gestion de téléchargements, inspiré d'Internet Download Manager (IDM). Il est composé de trois parties :
+- une extension de navigateur (HTML, CSS, JavaScript), qui affiche un bouton de téléchargement sur les pages contenant des vidéos ou des fichiers téléchargeables (comme YouTube ou Facebook) ;
+- une application (front-end) en Flutter, pour suivre et gérer les téléchargements ;
+- un backend en Node.js.
+Le projet est en cours de développement.
+
+Modélisation 3D et jeux vidéo (2024)
+Premiers pas en modélisation 3D avec Blender et en développement de jeux vidéo avec Godot et Unity 3D.
