@@ -58,7 +58,7 @@ export function Assistant() {
       });
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => null);
-        patch(err?.error ?? "Une erreur est survenue.");
+        patch(err?.error ?? `Le service ne répond pas (erreur ${res.status}). Réessayez dans un instant.`);
       } else {
         const reader = res.body.getReader();
         const dec = new TextDecoder();

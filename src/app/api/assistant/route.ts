@@ -45,19 +45,41 @@ export async function POST(req: Request) {
   if (!last || last.role !== "user" || !last.content.trim() || last.content.length > MAX_CHARS)
     return Response.json({ error: `Question vide ou trop longue (max ${MAX_CHARS} caractères).` }, { status: 400 });
 
-  const docs = await retrieve(`${msgs.length > 1 ? msgs[msgs.length - 2].content : ""} ${last.content}`.slice(-900), 5);
-  const context = docs.length
-    ? docs.map((d, i) => `[Extrait ${i + 1} — ${d.metadata.title}]\n${d.pageContent}`).join("\n\n")
-    : "(aucun extrait pertinent)";
-  const titles = [...new Set(docs.map((d) => d.metadata.title as string))];
+  let stream: Awaited<ReturnType<ChatGroq["stream"]>>;
+  let titles: string[] = [];
+  try {
+    const docs = await retrieve(`${msgs.length > 1 ? msgs[msgs.length - 2].content : ""} ${last.content}`.slice(-900), 5);
+    const context = docs.length
+      ? docs.map((d, i) => `[Extrait ${i + 1} — ${d.metadata.title}]\n${d.pageContent}`).join("\n\n")
+      : "(aucun extrait pertinent)";
+    titles = [...new Set(docs.map((d) => d.metadata.title as string))];
 
-  const model = new ChatGroq({ apiKey: key, model: process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile", temperature: 0.2, maxTokens: 500 });
-  const history = msgs.slice(0, -1).map((m) => (m.role === "user" ? new HumanMessage(m.content) : new AIMessage(m.content)));
-  const stream = await model.stream([
-    new SystemMessage(`${SYSTEM}\n\nEXTRAITS :\n${context}`),
-    ...history,
-    new HumanMessage(last.content),
-  ]);
+    const model = new ChatGroq({
+      apiKey: key,
+      model: process.env.GROQ_MODEL ?? "openai/gpt-oss-120b",
+      temperature: 0.2,
+      maxTokens: 1500,
+      reasoningEffort: "low",
+    });
+    const history = msgs.slice(0, -1).map((m) => (m.role === "user" ? new HumanMessage(m.content) : new AIMessage(m.content)));
+    stream = await model.stream([
+      new SystemMessage(`${SYSTEM}\n\nEXTRAITS :\n${context}`),
+      ...history,
+      new HumanMessage(last.content),
+    ]);
+  } catch (err) {
+    // Détail dans les journaux Vercel uniquement ; jamais la clé ni le message brut côté visiteur.
+    console.error("[assistant]", err instanceof Error ? `${err.name}: ${err.message}` : err);
+    const msg = err instanceof Error ? err.message : "";
+    const text = /model|decommission|not found|404/i.test(msg)
+      ? "Le modèle configuré n’est plus disponible. Le propriétaire du site doit mettre à jour GROQ_MODEL."
+      : /401|invalid api key|unauthorized/i.test(msg)
+        ? "La clé d’accès du service est invalide. Le propriétaire du site doit vérifier GROQ_API_KEY."
+        : /429|rate/i.test(msg)
+          ? "Le service est très sollicité. Réessayez dans un instant."
+          : "Le service est momentanément indisponible. Réessayez dans un instant.";
+    return Response.json({ error: text }, { status: 502 });
+  }
 
   const enc = new TextEncoder();
   return new Response(
