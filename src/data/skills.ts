@@ -23,7 +23,9 @@ export const skillGroups: SkillGroup[] = [
     icon: "fa-brands fa-react",
     items: [
       { label: "React · Vite" },
-      { label: "Next.js · Tailwind CSS" },
+      { label: "Next.js" },
+      { label: "Tailwind CSS" },
+
       { label: "JavaScript · TypeScript" },
       { label: "Flutter · Dart", note: "avancé" },
       { label: "HTML / CSS" },
@@ -39,6 +41,9 @@ export const skillGroups: SkillGroup[] = [
       { label: "Hébergement cPanel · Apache · HTTPS" },
       { label: "Tests automatisés (pytest, PHPUnit)" },
       { label: "Git / GitHub" },
+      { label: "Jenkins" },
+      { label: "Kubernetes" },
+      { label: "Terraform · Ansible" },
     ],
   },
   {
@@ -50,6 +55,7 @@ export const skillGroups: SkillGroup[] = [
       { label: "MySQL" },
       { label: "Neon (serverless)" },
       { label: "Firebase / Firestore" },
+      { label: "MongoDB" },
     ],
   },
   {
@@ -61,6 +67,10 @@ export const skillGroups: SkillGroup[] = [
       { label: "Embeddings · pgvector" },
       { label: "Extraction structurée par LLM" },
       { label: "OCR Tesseract" },
+      { label: "Machine learning · explicabilité des modèles" },
+      { label: "Pipelines de données" },
+      { label: "Détection d’anomalies" },
+      { label: "MLOps · évaluation de modèles" },
     ],
   },
   {
@@ -73,6 +83,9 @@ export const skillGroups: SkillGroup[] = [
       { label: "Score de risque explicable" },
       { label: "Sécurité applicative : RBAC, audit, Argon2" },
       { label: "pip-audit · bandit · scan de secrets" },
+      { label: "pfSense · ModSecurity" },
+      { label: "Kali Linux · Nmap (tests en laboratoire)" },
+      { label: "SIEM — Wazuh · ELK" },
     ],
   },
 ];
