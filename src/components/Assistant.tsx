@@ -7,11 +7,20 @@ import remarkGfm from "remark-gfm";
 type Msg = { role: "user" | "assistant"; content: string; sources?: string[] };
 
 const SUGGESTIONS = [
-  "Que fait la plateforme CTI ?",
-  "Quelles sont ses compétences en IA ?",
-  "Parle-moi d’Agent 4617",
-  "Est-il disponible pour une alternance ?",
+  { icon: "fa-regular fa-user", text: "Présentez son profil et sa formation" },
+  { icon: "fa-solid fa-diagram-project", text: "Quels sont ses principaux projets ?" },
+  { icon: "fa-solid fa-shield-halved", text: "Quelles compétences en cybersécurité et en IA ?" },
+  { icon: "fa-regular fa-calendar-check", text: "Quelles sont ses disponibilités ?" },
 ];
+
+function AiIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-3.6 3.2a.6.6 0 0 1-1-.45V16h-.4A2.5 2.5 0 0 1 5 13.5z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M12 6.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="currentColor" />
+    </svg>
+  );
+}
 const SEP = "\u241E";
 
 export function Assistant() {
@@ -78,15 +87,18 @@ export function Assistant() {
   return (
     <>
       <button className="ai-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="ai-panel">
-        <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" />
-        <span>{open ? "Fermer" : "Demandez à l’assistant"}</span>
+        <AiIcon />
+        <span>{open ? "Fermer" : "Assistant IA"}</span>
       </button>
       {open && (
-        <section id="ai-panel" className="ai-panel" role="dialog" aria-label="Assistant du portfolio">
+        <section id="ai-panel" className="ai-panel" role="dialog" aria-label="Assistant IA">
           <header className="ai-head">
+            <div className="ai-avatar">
+              <AiIcon />
+            </div>
             <div>
-              <strong>Assistant du portfolio</strong>
-              <small>Répond d’après les projets, README et le profil · LangChain + Groq</small>
+              <strong>Assistant IA</strong>
+              <small>Posez vos questions sur le parcours et les projets</small>
             </div>
             <button onClick={() => setOpen(false)} aria-label="Fermer l’assistant">
               <i className="fa-solid fa-xmark" aria-hidden="true" />
@@ -95,11 +107,12 @@ export function Assistant() {
           <div className="ai-body" aria-live="polite">
             {msgs.length === 0 && (
               <div className="ai-intro">
-                <p>Bonjour ! Posez-moi une question sur le parcours, les projets ou les compétences de Livanirina.</p>
+                <p>Bonjour ! Je peux répondre à vos questions sur le parcours, les projets et les compétences de Livanirina.</p>
                 <div className="ai-sugg">
                   {SUGGESTIONS.map((s) => (
-                    <button key={s} onClick={() => ask(s)}>
-                      {s}
+                    <button key={s.text} onClick={() => ask(s.text)}>
+                      <i className={s.icon} aria-hidden="true" />
+                      {s.text}
                     </button>
                   ))}
                 </div>

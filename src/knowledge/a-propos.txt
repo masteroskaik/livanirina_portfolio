@@ -1,0 +1,70 @@
+À propos de Razafimahatratra Livanirina Bernardin
+
+Qui est-il ?
+Razafimahatratra Livanirina Bernardin est développeur fullstack web et mobile, orienté DevOps, intelligence artificielle et cybersécurité. Il vit à Fianarantsoa, à Madagascar. Il est fondateur de M'Ôskaik Studio, avec lequel il réalise des missions freelance et des projets internes.
+
+Formation
+Master en Intelligence Artificielle, parcours Objets connectés et cybersécurité, à l'ENI (École Nationale d'Informatique, Université de Fianarantsoa), en cours.
+
+Parcours : de la programmation web à l'IA et la cybersécurité
+- 2020 : début de la programmation, avec le développement web (HTML, CSS, JavaScript, PHP) et Python.
+- 2023 : première application mobile, NOMIA, pour la chorale de l'ENS : une application de paroles contenant les textes de toutes les chansons, créée avec HTML, CSS, JavaScript et Capacitor.
+- 2024 : modélisation 3D avec Blender et développement de jeux vidéo avec Godot et Unity 3D.
+- 2025 : création d'un jeu de réflexion, Ny Teny, où il faut relier des lettres pour trouver des mots.
+- 2026 : étude de l'architecture RAG, des pipelines de données, de la cybersécurité et du DevOps, puis mise en pratique dans des projets : l'assistant IA d'Algora, la plateforme CTI, et l'automatisation avec Agent 4617 (création automatique de CV et de lettres de motivation selon l'offre).
+Ce parcours montre qu'il apprend en construisant : chaque nouvelle compétence est suivie d'un projet concret.
+
+Ce qu'il fait
+Il prend en charge le cycle de vie complet d'une application : modélisation des données, API, interfaces web et mobiles, puis industrialisation et mise en production.
+Son axe de spécialisation est l'IA appliquée et la cybersécurité : intégration de modèles de langage, architectures RAG avec citations vérifiées et Cyber Threat Intelligence (CTI).
+
+Projets personnels et professionnels
+- Plateforme CTI : collecte huit sources publiques de menaces, calcule un score de risque explicable en six critères, déclenche des alertes avec des actions recommandées, 80 tests automatisés.
+- Agent 4617 : agent IA de veille emploi et d'automatisation, de la collecte des offres à la création de CV et de lettres de motivation adaptés, 243 tests automatisés.
+- AGRO PASS : application mobile de contrôle d'accès utilisée en production par 460 étudiants lors d'un événement universitaire.
+- Algora M1 IA : application mobile d'apprentissage avec assistant IA bilingue français / malgache.
+- Kinga Download (en cours) : gestionnaire de téléchargements en trois parties.
+- NOMIA : application de paroles pour la chorale de l'ENS (2023).
+- Ny Teny : jeu de réflexion de lettres et de mots (2025).
+
+Projets réalisés à l'école (ENI)
+- HydroSmart : prototype de jardin intelligent (objets connectés, ESP32).
+- AquaFlow : prototype de distributeur sans contact pour se laver et se sécher les mains (ESP32, Firebase, commande vocale).
+- Protection d'un serveur web : pare-feu et simulation d'attaques (ModSecurity, pfSense, Kali Linux).
+- Data science : analyse et prédiction sur un jeu de données de santé (nettoyage, traitement, machine learning).
+- DevOps : pipeline avec Jenkins, Docker, Git, GitHub et GitHub Actions.
+- Architecture logicielle.
+Le détail de ces projets est dans le fichier des projets d'école.
+
+Expérience professionnelle
+Stage de perfectionnement chez Anosy TV et Radiocommunications (ATR), en développement web et DevOps. Il a livré le site web de l'entreprise : backend Laravel, base MySQL, API REST avec Sanctum, interfaces React, tests automatisés, Docker, pipeline CI/CD avec GitHub Actions et mise en ligne sur hébergement cPanel avec HTTPS.
+
+Compétences
+- Backend : Laravel (PHP), Python, FastAPI, Node.js, API REST, JWT, contrôle d'accès par rôles.
+- Interfaces web et mobiles : React, Next.js, Tailwind CSS, JavaScript, TypeScript, Flutter, Dart, Capacitor.
+- Bases de données : PostgreSQL, MySQL, Firestore, Firebase Realtime Database.
+- DevOps : Docker, Docker Compose, Jenkins, GitHub Actions (CI/CD), Render, Vercel, Cloudflare Workers.
+- IA et data : intégration de modèles de langage (LangChain, API Groq), RAG, pipelines de données, extraction structurée, score explicable, machine learning.
+- Cybersécurité : Cyber Threat Intelligence, CVE, MITRE ATT&CK, STIX / TAXII, pare-feu (ModSecurity, pfSense), tests d'intrusion en laboratoire avec Kali Linux.
+- Objets connectés : ESP32, capteurs, communication temps réel.
+- 3D et jeux vidéo : Blender, Godot, Unity.
+
+Certifications
+- Python — freeCodeCamp, 10 février 2026 (environ 300 heures).
+- Python — Kaggle Learn, 30 janvier 2026.
+- Machine Learning Explainability — Kaggle Learn, 8 septembre 2026.
+- Développement Fullstack JavaScript — Full Stack Open, Université d'Helsinki.
+- Cybersécurité — SecNumacadémie (ANSSI), 4 février 2026.
+- Cybersécurité — formation Orange Digital Center, 6 au 8 octobre 2026.
+
+Langues
+Malgache (langue maternelle), français (courant, DELF B2), anglais (niveau intermédiaire, anglais technique).
+
+Ce qu'il recherche
+Une alternance ou un stage en cybersécurité, Cyber Threat Intelligence, IA appliquée ou data, ainsi que des missions de développement fullstack, de DevOps et d'intégration IA. Il est prêt à s'installer à Antananarivo pour une alternance.
+
+Façon de travailler
+Il livre des applications en ligne et pas seulement du code : tests automatisés, conteneurisation, CI/CD et déploiement. Il cherche des résultats explicables, traçables et testés, et ne met jamais de secrets dans le code.
+
+Veille
+Technologie et IA, lecture scientifique et technique, cybersécurité (CTI, CVE, MITRE ATT&CK).

@@ -1,0 +1,33 @@
+Projets réalisés à l'école (ENI) par Razafimahatratra Livanirina Bernardin
+
+HydroSmart — jardin intelligent (objets connectés)
+Prototype de petit jardin intelligent, réalisé en groupe, avec un microcontrôleur ESP32.
+- Mesure la température de l'environnement et l'humidité du sol.
+- Arrosage automatique : la pompe s'ouvre quand l'humidité du sol passe sous 30 % ou quand la température est trop élevée, et arrose jusqu'à atteindre 90 % d'humidité.
+- Interface web : affiche la température et l'humidité, et permet de programmer l'arrosage automatique à une heure fixe (par exemple tous les jours à 6 h).
+Technologies : ESP32, capteurs de température et d'humidité du sol, pompe, interface web.
+
+AquaFlow — distributeur sans contact pour le lavage et le séchage des mains
+Prototype réalisé en groupe, avec un ESP32 et une mini-pompe.
+- Un capteur à ultrasons détecte la main entre 2 et 20 cm : la pompe se déclenche pour laver, le ventilateur pour sécher.
+- Application avec deux modes (laver les mains ou sécher les mains), commandables par un bouton ou par commande vocale.
+- Affichage de l'état de l'ESP32, en ligne ou hors ligne. L'ESP32 envoie un compteur « heartbeat » toutes les deux secondes à Firebase Realtime Database. L'interface, reliée à Firebase par WebSocket, affiche hors ligne si le compteur n'évolue pas pendant six secondes.
+- Icône animée : un ventilateur en mode séchage, de l'eau en mode lavage.
+- Mode clair et mode nuit, affichage de la distance mesurée, bouton pour activer ou désactiver le micro.
+Technologies : ESP32, capteur à ultrasons, mini-pompe, Firebase Realtime Database, WebSocket, commande vocale.
+
+Protection d'un serveur web (cybersécurité)
+Projet réalisé à deux.
+- Protection d'un serveur web contre les injections, la force brute et d'autres attaques.
+- Installation de deux pare-feu : ModSecurity (pare-feu applicatif web) et pfSense.
+- Environnement de test en machines virtuelles. Les attaques sont simulées depuis Kali Linux : force brute, déni de service (DDoS), scan de ports avec Nmap, et prise de contrôle à distance d'une machine cible par SSH.
+Compétences : défense d'un serveur web, règles de pare-feu, simulation d'attaques en laboratoire, analyse du trafic.
+
+Data science (IA)
+Projet d'analyse de données et de data science : recherche d'un jeu de données de santé, nettoyage et traitement, puis prédiction avec du machine learning.
+
+DevOps
+Projet avec Jenkins, Docker, Git, GitHub et GitHub Actions : pipeline d'intégration et de livraison continues.
+
+Architecture logicielle
+Projet de conception de l'architecture d'un logiciel.
