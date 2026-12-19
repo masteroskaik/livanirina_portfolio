@@ -12,9 +12,12 @@ export function Hero() {
 
       <div className="container hero-inner">
         <div className="hero-copy">
-          <p className="kicker">{"// portfolio.init()"}</p>
+          <p className="hero-status">
+            <span className="dot" aria-hidden="true" />
+            Disponible · alternance, stage et missions
+          </p>
           <h1 className="hero-title">
-            Bonjour, je suis
+            <span className="hero-hello">Bonjour, je suis</span>
             <span className="hero-name">
               Razafimahatratra
               <br />
@@ -25,7 +28,7 @@ export function Hero() {
 
           <p className="hero-bio">
             Développeur fullstack web et mobile, orienté DevOps, intelligence artificielle et
-            cybersécurité. Je conçois des applications avec Laravel, React et Flutter, je les
+            cybersécurité. Je conçois des applications avec Laravel, FastAPI, React, Next.js et Flutter, je les
             conteneurise avec Docker, je les livre via des pipelines CI/CD et j’y intègre des LLM
             et des architectures RAG — du cahier des charges jusqu’au déploiement.
           </p>

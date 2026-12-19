@@ -50,7 +50,7 @@ export function HeroGrid() {
 
     function draw() {
       ctx!.clearRect(0, 0, w, h);
-      ctx!.strokeStyle = "rgba(20, 90, 90, 0.08)";
+      ctx!.strokeStyle = "rgba(20, 21, 26, 0.06)";
       ctx!.lineWidth = 1;
       ctx!.beginPath();
       for (let i = 0; i < cols; i++) {
@@ -66,7 +66,7 @@ export function HeroGrid() {
       }
       ctx!.stroke();
 
-      ctx!.fillStyle = "rgba(15, 118, 110, 0.30)";
+      ctx!.fillStyle = "rgba(20, 21, 26, 0.22)";
       for (let i = 0; i < cols; i++) {
         for (let j = 0; j < rows; j++) {
           const n = point(i, j);
