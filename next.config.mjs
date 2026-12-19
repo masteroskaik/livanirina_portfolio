@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  serverExternalPackages: ["langsmith", "ws"],
+  outputFileTracingIncludes: { "/api/assistant": ["./src/knowledge/**/*"] },
   images: {
     formats: ["image/avif", "image/webp"],
   },

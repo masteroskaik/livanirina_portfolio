@@ -1,3 +1,6 @@
+import { Spotlight } from "@/components/Spotlight";
+import { TechMarquee } from "@/components/TechMarquee";
+import { Assistant } from "@/components/Assistant";
 import { About } from "@/components/About";
 import { BackToTop } from "@/components/BackToTop";
 import { Certifications } from "@/components/Certifications";
@@ -39,6 +42,7 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+      <TechMarquee />
         <About />
         <Skills />
         <Experience />
@@ -49,6 +53,8 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <Assistant />
+      <Spotlight />
       <BackToTop />
       <RevealObserver />
       <script

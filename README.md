@@ -37,3 +37,8 @@ Optionnel : définir `NEXT_PUBLIC_SITE_URL` (voir `.env.example`) pour les balis
 
 - Formulaire de contact : lien `mailto:` côté client, sans serveur.
 - Respecte `prefers-reduced-motion` ; navigation clavier (onglets, lightbox avec piège de focus).
+
+## Assistant IA (LangChain + Groq)
+- Route : `src/app/api/assistant/route.ts` — flux en continu, limite 8 questions/min/IP, 500 caractères max.
+- Base de connaissances : données du portfolio + fichiers `.md`/`.txt` de `src/knowledge/` (README des projets, « À propos »). Recherche BM25 (LangChain text splitters).
+- Variable Vercel obligatoire : `GROQ_API_KEY` (optionnel : `GROQ_MODEL`).

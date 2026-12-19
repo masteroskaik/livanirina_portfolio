@@ -2,7 +2,7 @@ import type { Project, Shot } from "./types";
 
 export const projectsSection = {
   kicker: "// projets",
-  title: "Quatre projets, de la cybersécurité à l'IA appliquée",
+  title: "Quatre projets, de la cybersécurité à l’IA appliquée",
   sub: "Une plateforme de Cyber Threat Intelligence, un agent IA de veille emploi, une mission freelance réelle et un assistant mobile — chacun mené du cahier des charges à la mise en service.",
 };
 
@@ -212,11 +212,6 @@ export const projects: Project[] = [
       "Tableau de bord avec filtres par niveau et parcours, synchronisation automatique dès le retour de connexion.",
     ],
     stack: ["Flutter", "Firebase Auth", "Cloud Firestore", "QR Code"],
-    link: {
-      href: "https://github.com/masteroskaik/agro_pass",
-      label: "github.com/masteroskaik/agro_pass",
-      icon: "fa-brands fa-github",
-    },
     media: {
       kind: "gallery",
       wide: true,
@@ -267,9 +262,9 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "WebView", "HTML / CSS / JavaScript", "API Groq", "Cloudflare Workers KV"],
     link: {
-      href: "https://github.com/masteroskaik/algora",
-      label: "github.com/masteroskaik/algora",
-      icon: "fa-brands fa-github",
+      href: "https://masteroskaik.github.io/algora-download/",
+      label: "Télécharger l’application (APK)",
+      icon: "fa-solid fa-download",
     },
     media: {
       kind: "gallery",

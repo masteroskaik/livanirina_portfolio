@@ -12,7 +12,10 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import "./globals.css";
+import "./design-2027.css";
 
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
@@ -37,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0F17",
+  themeColor: "#EEF1F2",
   viewportFit: "cover",
 };
 

@@ -2,7 +2,7 @@ import { projects, projectsSection } from "@/data/projects";
 import { cx } from "@/lib/cx";
 import { FlagshipProject } from "./FlagshipProject";
 import { ProjectGallery } from "./ProjectGallery";
-import { ProjectLink, StackList } from "./ProjectParts";
+import { ProjectLink, SchemaCard, StackList } from "./ProjectParts";
 import { RichText } from "./RichText";
 import { SectionHead } from "./SectionHead";
 
@@ -39,11 +39,15 @@ export function Projects() {
               <ProjectLink link={p.link} />
             </div>
 
-            <ProjectGallery
-              shots={p.media.shots}
-              wide={p.media.wide}
-              landscape={p.media.landscape}
-            />
+            {p.media.kind === "gallery" ? (
+              <ProjectGallery
+                shots={p.media.shots}
+                wide={p.media.wide}
+                landscape={p.media.landscape}
+              />
+            ) : (
+              <SchemaCard schema={p.media.schema} />
+            )}
           </div>
         </article>
       ))}

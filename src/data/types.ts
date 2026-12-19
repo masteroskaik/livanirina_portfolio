@@ -10,6 +10,16 @@ export type ExternalLink = {
   icon: string;
 };
 
+export type SchemaCard = {
+  icon: string;
+  title: string;
+  head: string[];
+  rows: string[][];
+  dimRow?: string[];
+  footIcon: string;
+  foot: string;
+};
+
 export type Project = {
   id: string;
   tag: string;
@@ -18,7 +28,9 @@ export type Project = {
   points: string[];
   stack: string[];
   link?: ExternalLink;
-  media: { kind: "gallery"; wide?: boolean; landscape?: boolean; shots: Shot[] };
+  media:
+    | { kind: "gallery"; wide?: boolean; landscape?: boolean; shots: Shot[] }
+    | { kind: "schema"; schema: SchemaCard };
 };
 
 export type SkillGroup = {
