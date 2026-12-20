@@ -6,6 +6,7 @@ const nextConfig = {
   outputFileTracingIncludes: { "/api/assistant": ["./src/knowledge/**/*"] },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 92],
   },
   async headers() {
     return [

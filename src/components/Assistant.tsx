@@ -29,7 +29,7 @@ export function Assistant() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  const field = useRef<HTMLInputElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
@@ -47,6 +47,7 @@ export function Assistant() {
     const next: Msg[] = [...msgs, { role: "user", content: q }];
     setMsgs([...next, { role: "assistant", content: "" }]);
     setInput("");
+    if (field.current) field.current.style.height = "auto";
     setBusy(true);
     const patch = (content: string, sources?: string[]) =>
       setMsgs((m) => [...m.slice(0, -1), { role: "assistant", content, sources }]);
@@ -169,7 +170,25 @@ export function Assistant() {
               ask(input);
             }}
           >
-            <input ref={field} value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} placeholder="Votre question…" aria-label="Votre question" />
+            <textarea
+              ref={field}
+              value={input}
+              rows={1}
+              maxLength={500}
+              placeholder="Votre question…"
+              aria-label="Votre question"
+              onChange={(e) => {
+                setInput(e.target.value);
+                e.target.style.height = "auto";
+                e.target.style.height = `${Math.min(e.target.scrollHeight, 140)}px`;
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  ask(input);
+                }
+              }}
+            />
             <button type="submit" disabled={busy || !input.trim()} aria-label="Envoyer">
               <i className="fa-solid fa-arrow-up" aria-hidden="true" />
             </button>

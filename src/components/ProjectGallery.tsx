@@ -28,7 +28,8 @@ export function ProjectGallery({ shots, wide, landscape }: Props) {
             src={shot.src}
             alt={shot.alt}
             fill
-            sizes={landscape ? "(max-width: 860px) 50vw, 340px" : "(max-width: 860px) 33vw, 200px"}
+            quality={92}
+            sizes={landscape ? "(max-width: 860px) 100vw, 640px" : "(max-width: 860px) 66vw, 400px"}
           />
         </button>
       ))}

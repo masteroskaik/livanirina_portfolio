@@ -1,5 +1,0 @@
-Déposez ici vos README (un fichier .md ou .txt par projet) et le texte de votre « À propos » :
-  agent-4617.md, agropass.md, algora.md, a-propos.md ...
-Pour un PDF : convertissez-le d'abord (pdftotext -layout a-propos.pdf a-propos.txt) puis déposez le .txt.
-Le fichier est lu et découpé automatiquement au démarrage de l'assistant (pas de code à modifier).
-Ne mettez jamais de clés, mots de passe ou informations privées dans ces fichiers : l'assistant peut les citer.

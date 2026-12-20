@@ -447,3 +447,27 @@ a{ text-decoration-color: var(--cyan); }
   .nav-links{ transform: translateX(115%); visibility: hidden; transition: transform var(--dur-m) var(--ease), visibility 0s linear var(--dur-m); }
   .nav-links.open{ transform: none; visibility: visible; transition: transform var(--dur-m) var(--ease), visibility 0s; }
 }
+
+/* ---------- saisie du chat : le texte long passe à la ligne et la zone grandit ---------- */
+.ai-form{ align-items: flex-end; }
+.ai-form textarea{
+  flex: 1; min-width: 0; resize: none; max-height: 140px; overflow-y: auto;
+  background: var(--panel-2); border: 1px solid transparent; border-radius: 22px;
+  padding: 11px 16px; color: var(--text); font: inherit; font-size: 14.5px; line-height: 1.45;
+}
+.ai-form textarea:focus{ outline: none; border-color: var(--cyan); background: #fff; }
+@media (max-width: 760px){ .ai-form textarea{ font-size: 16px; } }
+.ai-user p, .ai-md{ overflow-wrap: anywhere; word-break: break-word; }
+.ai-body{ scroll-behavior: smooth; }
+/* images de projet : pas de flou dû au zoom au survol */
+.gallery-shot img{ image-rendering: auto; will-change: auto; backface-visibility: hidden; }
+
+/* ---------- tailles de texte plus mesurées sur ordinateur ---------- */
+.hero-name{ font-size: clamp(34px, 3.9vw, 56px); line-height: 1.02; letter-spacing: -.05em; }
+.hero-hello{ font-size: clamp(16px, 1.4vw, 20px); }
+.hero-role{ font-size: clamp(16px, 1.4vw, 20px); }
+.hero-bio{ font-size: clamp(15px, 1.1vw, 17px); }
+.section-head h2{ font-size: clamp(30px, 3.9vw, 54px); }
+.about-copy h2{ font-size: clamp(28px, 3.2vw, 44px); }
+.marquee span{ font-size: clamp(22px, 2.6vw, 36px); }
+@media (max-width: 760px){ .hero-name{ font-size: clamp(28px, 9.2vw, 44px); } .section-head h2{ font-size: clamp(28px, 8vw, 40px); } }
