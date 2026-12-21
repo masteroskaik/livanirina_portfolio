@@ -62,25 +62,37 @@ export const heroCode: CodeToken[][] = [
   [
     { text: "  front", cls: "n" },
     { text: ": ", cls: "p" },
-    { text: '["React", "Flutter"]', cls: "s" },
+    { text: '["React", "Next.js", "Flutter"]', cls: "s" },
+    { text: ",", cls: "p" },
+  ],
+  [
+    { text: "  bases", cls: "n" },
+    { text: ": ", cls: "p" },
+    { text: '["PostgreSQL", "MySQL", "Firebase", "MongoDB"]', cls: "s" },
     { text: ",", cls: "p" },
   ],
   [
     { text: "  devops", cls: "n" },
     { text: ": ", cls: "p" },
-    { text: '["Docker", "CI/CD", "GitHub Actions"]', cls: "s" },
+    { text: '["Docker", "Kubernetes", "Terraform",', cls: "s" },
+  ],
+  [
+    { text: '    "Jenkins", "GitHub Actions"]', cls: "s" },
     { text: ",", cls: "p" },
   ],
   [
     { text: "  ia", cls: "n" },
     { text: ": ", cls: "p" },
-    { text: '"LLM, RAG, agents"', cls: "s" },
+    { text: '["LLM", "RAG", "Machine Learning",', cls: "s" },
+  ],
+  [
+    { text: '    "MLOps", "Agents"]', cls: "s" },
     { text: ",", cls: "p" },
   ],
   [
     { text: "  cyber", cls: "n" },
     { text: ": ", cls: "p" },
-    { text: '"Cyber Threat Intelligence"', cls: "s" },
+    { text: '["CTI", "pfSense", "ModSecurity", "Kali", "SIEM"]', cls: "s" },
     { text: ",", cls: "p" },
   ],
   [

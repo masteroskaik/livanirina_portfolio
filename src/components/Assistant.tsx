@@ -143,7 +143,7 @@ export function Assistant() {
                           ),
                         }}
                       >
-                        {m.content}
+                        {m.content.replace(/<br\s*\/?>/gi, "\n").replace(/<\/?(?:p|div|span|b|i|strong|em)>/gi, "")}
                       </ReactMarkdown>
                     ) : (
                       busy && i === msgs.length - 1 && <span className="ai-dots" aria-label="Réponse en cours"><i /><i /><i /></span>

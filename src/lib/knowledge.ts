@@ -15,13 +15,14 @@ const SKIP = new Set(["icon", "src", "full", "href", "alt", "id", "footIcon", "c
 
 /** Aplati un objet de données en lignes de texte lisibles (sans icônes ni chemins d'images). */
 function flatten(value: unknown, out: string[] = []): string[] {
-  if (typeof value === "string") out.push(value.replace(/\*\*/g, ""));
+  if (typeof value === "string") out.push(clean(value).replace(/\*\*/g, ""));
   else if (Array.isArray(value)) value.forEach((v) => flatten(v, out));
   else if (value && typeof value === "object")
     for (const [k, v] of Object.entries(value)) if (!SKIP.has(k)) flatten(v, out);
   return out;
 }
 
+const clean = (t: string) => t.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " ");
 const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const tokenize = (s: string) => fold(s).split(/[^a-z0-9+#.]+/).filter((t) => t.length > 1);
 const STOP = new Set("le la les un une des de du et en au aux ce ces que qui quoi est sont a as ai pour par sur dans avec sans ou mais tu vous il elle ils je me mon ma mes son sa ses the of to in and is are what how".split(" "));
@@ -44,7 +45,7 @@ function sources(): { title: string; text: string }[] {
   try {
     for (const f of readdirSync(dir)) {
       if (!/\.(md|txt)$/i.test(f) || /^lisez/i.test(f)) continue;
-      list.push({ title: f.replace(/\.(md|txt)$/i, "").replace(/[-_]/g, " "), text: readFileSync(path.join(dir, f), "utf8").replace(/<[^>]+>/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/[ \t]+/g, " ") });
+      list.push({ title: f.replace(/\.(md|txt)$/i, "").replace(/[-_]/g, " "), text: clean(readFileSync(path.join(dir, f), "utf8")).replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/[ \t]+/g, " ") });
     }
   } catch {
     /* dossier absent : on garde les données du portfolio */

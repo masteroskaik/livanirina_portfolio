@@ -43,7 +43,7 @@ export const skillGroups: SkillGroup[] = [
       { label: "Git / GitHub" },
       { label: "Jenkins" },
       { label: "Kubernetes" },
-      { label: "Terraform · Ansible" },
+      { label: "Terraform" },
     ],
   },
   {

@@ -1,33 +1,149 @@
-Projets réalisés à l'école (ENI) par Razafimahatratra Livanirina Bernardin
+Projets réalisés à l'École Nationale d'Informatique (ENI, Université de Fianarantsoa) par Razafimahatratra Livanirina Bernardin
+Mention Intelligence Artificielle, parcours Objets Connectés et Cybersécurité (OCC), année universitaire 2025-2026. Les projets ci-dessous sont des travaux de groupe, réalisés en laboratoire ou en prototype.
 
+=====================================================
+AquaFlow — système IoT de lavage et séchage automatique des mains
+=====================================================
+Résumé : système sans contact qui détecte les mains d'un utilisateur et déclenche soit une pompe à eau (lavage), soit un ventilateur à air chaud (séchage). Il est supervisé et piloté à distance depuis une interface web connectée en temps réel. Projet de groupe (trois étudiants), accompagné d'un rapport de projet et d'un tutoriel complet de 52 pages permettant de le reproduire pas à pas.
+
+Problème traité : dans les lieux publics (hôpitaux, écoles, restaurants, aéroports), les robinets à poignée, les distributeurs manuels et les sèche-mains à bouton imposent un contact répété et favorisent la contamination croisée. Les solutions automatiques existantes sont souvent non connectées, sans choix de mode, sans séchage intégré et sans retour d'état. L'objectif était une solution complète, économique et facile à reproduire.
+
+Architecture en trois couches :
+- Couche matérielle : microcontrôleur ESP32 (double cœur, Wi-Fi intégré), capteur à ultrasons HC-SR04, modules relais 5 V, mini-pompe immergée, ventilateur à air chaud.
+- Couche firmware : programme Arduino (C++) téléversé sur l'ESP32. Il lit le capteur, décide d'activer ou non les actionneurs et communique avec le cloud.
+- Couche cloud et web : Firebase Realtime Database comme référentiel partagé, interface web hébergée sur Firebase Hosting (HTTPS).
+L'ESP32 et l'interface web ne se parlent jamais directement : tout passe par Firebase. Cette architecture découplée rend le système plus robuste et permet d'ajouter un autre client (application mobile, tableau de bord) sans modifier le firmware.
+
+Fonctionnement :
+- Mesure de distance par ultrasons : impulsion de 10 microsecondes sur la broche Trig, mesure de la durée de l'écho, distance = (durée × 0,034) / 2.
+- Une main détectée sous un seuil d'environ 25 à 26 cm (le tutoriel retient 26 cm, avec une détection valide au-dessus de 2 cm) active le relais correspondant au mode choisi : pompe en mode lavage, ventilateur en mode séchage.
+- Arrêt automatique environ une seconde après la dernière détection (temporisation pour éviter les coupures saccadées).
+- Logique de relais inversée (HIGH = éteint, LOW = allumé), gérée dans le code.
+- Sécurité : si le Wi-Fi est coupé ou si Firebase n'est pas prêt, les deux relais sont remis à l'arrêt pour qu'aucun actionneur ne reste allumé sans supervision.
+- Le mode (lavage ou séchage) est stocké dans Firebase ; l'ESP32 écoute ce chemin en flux temps réel (stream) et réagit en moins d'une seconde à un changement.
+- Chaque deux secondes, l'ESP32 écrit la distance mesurée et un compteur « heartbeat » dans Firebase.
+
+Interface web (HTML, CSS, JavaScript, SDK Firebase) :
+- Deux modes : Lave-mains et Sèche-mains, au bouton ou à la voix.
+- Affichage en temps réel de la distance mesurée.
+- Indicateur d'état de l'ESP32 en ligne ou hors ligne : si le compteur heartbeat n'évolue pas pendant plus de six secondes, l'interface affiche « ESP32 hors ligne ».
+- Icônes animées : ventilateur qui tourne en mode séchage, goutte d'eau en mode lavage.
+- Mode clair et mode sombre.
+- Commande vocale en français (Web Speech API : reconnaissance et synthèse vocales) avec des mots-clés tolérants (par exemple « lavage », « séchage », « je veux laver mes mains »), comparaison sans accents, écoute quasi continue relancée automatiquement, confirmation orale du mode activé, bouton pour activer ou couper le micro.
+- Interface responsive, testée sur Chrome, Firefox et Safari mobile, sur ordinateur, tablette et smartphone.
+
+Tests et résultats :
+- Capteur : écarts de mesure inférieurs à environ 0,5 cm sur la plage testée (5 à 30 cm), seuil de déclenchement fiable et reproductible.
+- Pompe et ventilateur : déclenchement en moins de 100 ms après la détection, aucune activation intempestive en conditions normales.
+- Interface : mise à jour de la distance toutes les 500 ms dans la version du rapport, changement de mode pris en compte immédiatement, préférence clair/sombre mémorisée dans le navigateur.
+
+Difficultés et leçons : câblage et alimentation du capteur en 5 V, logique inversée des relais, divergence d'URL de base de données entre firmware et interface (cause fréquente de l'état hors ligne), erreurs de bibliothèques Firebase pour ESP32, réseau Wi-Fi 2,4 GHz obligatoire pour l'ESP32. Le tutoriel contient un chapitre de dépannage. Bonnes pratiques de sécurité abordées : ne pas exposer d'identifiants, restreindre les règles d'accès de la base de données avant la mise en production.
+
+Perspectives : capteur de niveau d'eau (réservoir vide), historique d'utilisation et statistiques dans Firebase, notifications push (Firebase Cloud Messaging), alimentation solaire, distributeur de savon automatique, application mobile native.
+
+Technologies et compétences : ESP32, Arduino IDE (C++), capteur HC-SR04, relais, Firebase Realtime Database, Firebase Hosting, JavaScript, HTML/CSS, Web Speech API, WebSocket/temps réel, électronique de base, documentation technique (rapport et tutoriel).
+
+=====================================================
+Utilisation d'un pare-feu pfSense pour sécuriser un réseau (module « Concepts fondamentaux de la cybersécurité »)
+=====================================================
+Résumé : projet de cybersécurité en laboratoire virtualisé, réalisé en groupe de trois, avec rapport de 27 pages. Objectif : démontrer, de façon comparative et chiffrée, l'efficacité d'un pare-feu pfSense face à quatre attaques réseau.
+
+Environnement (Oracle VirtualBox, réseau isolé) : trois machines virtuelles.
+- Kali Linux : machine attaquante, côté WAN.
+- Metasploitable 2 : machine victime volontairement vulnérable, côté LAN.
+- pfSense CE : pare-feu et passerelle entre le WAN et le LAN, deux interfaces (WAN et LAN).
+
+Méthode en deux phases : (1) attaques lancées sans pare-feu actif pour mesurer leur effet réel ; (2) mêmes attaques rejouées avec pfSense actif et configuré.
+
+Quatre attaques testées et règles pfSense associées :
+1. Reconnaissance ICMP (ping) : règle bloquant l'ICMP entrant depuis le WAN. Résultat : l'attaquant ne peut plus savoir quels hôtes sont actifs.
+2. Scan de ports et de versions de services avec Nmap (nmap -sV) : règle bloquant les scans multi-ports. Sans pare-feu, des dizaines de ports et les versions exactes des services sont visibles ; avec pfSense, aucun port ouvert n'est retourné.
+3. Déni de service par SYN flood avec hping3 sur le port 80 : règle de blocage et de limitation. Sans protection, pic de trafic anormal et service dégradé ; avec pfSense, le trafic reste stable et le service est maintenu.
+4. Force brute SSH avec Hydra sur le compte root (port 22) : règle bloquant le SSH depuis le WAN. Sans pare-feu, des identifiants faibles par défaut sont trouvés et un accès root complet est obtenu ; avec pfSense, la connexion est impossible.
+
+Résultat global : 4 attaques sur 4 bloquées avec pfSense actif (100 %), 4 sur 4 réussies sans protection. Le trafic interne légitime du LAN n'est pas perturbé.
+
+Concepts abordés : pare-feu à états (stateful) qui mémorise l'état des connexions et autorise les réponses légitimes aux connexions initiées depuis le LAN ; filtrage par règles ACL par interface ; segmentation réseau (DMZ virtuelle) ; journalisation et graphiques de trafic ; défense en profondeur.
+
+Limites identifiées et bonnes pratiques recommandées dans le rapport : environnement contrôlé (les attaques réelles sont plus sophistiquées : APT, zero-days), usurpation d'adresses IP (règles anti-spoofing), absence de chiffrement du trafic interne (VPN en production), ajout d'un IDS/IPS (Snort ou Suricata), authentification à deux facteurs pour le SSH, alertes par e-mail, audits réguliers des règles, mises à jour.
+
+Compétences : configuration de pfSense, règles de filtrage WAN/LAN, simulation d'attaques en laboratoire (Kali Linux, Nmap, hping3, Hydra), analyse du trafic, lecture de journaux, rédaction d'un rapport technique comparatif.
+
+=====================================================
+Protection d'un serveur web : pfSense + ModSecurity (pare-feu applicatif), présentation avec démonstration en direct
+=====================================================
+Résumé : projet réalisé à deux, présenté avec une démonstration en direct, sur le thème de la sécurité du serveur web et de la défense en profondeur. Il complète le projet pfSense en ajoutant une protection au niveau applicatif.
+
+Architecture du laboratoire : trois machines virtuelles.
+- Kali Linux (attaquant).
+- pfSense (pare-feu réseau, couches 3 et 4), entre les deux segments.
+- Serveur Ubuntu 22.04 avec Apache et ModSecurity (WAF, couche 7 HTTP).
+
+Étape 1 — pfSense : installation sous VirtualBox (VM FreeBSD 64 bits, deux cartes réseau : réseau privé hôte pour le WAN et réseau interne pour le LAN), règles de filtrage WAN. Règles activées : Kali voit les ports ouverts du serveur (scan Nmap sur 80, 443, 22). Règles désactivées : les ports apparaissent filtrés et le serveur est protégé.
+
+Étape 2 — ModSecurity avec l'ensemble de règles OWASP Core Rule Set (CRS) version 4.3.0 : installation du module Apache, activation, déploiement des règles, passage en mode blocage (SecRuleEngine On), action par défaut de refus avec réponse 403, journal d'audit consultable en temps réel, validation de la configuration avant redémarrage. Point d'attention : l'ordre d'inclusion des fichiers (moteur WAF, configuration CRS, puis règles de détection) est critique.
+
+Étape 3 — validation : matrice de tests depuis Kali sur quatre familles d'attaques web : exécution de code à distance (RCE), XSS, injection SQL (SQLi) et inclusion de fichiers locaux (LFI). Sans protection, chaque requête reçoit une réponse 200 OK ; avec ModSecurity et l'OWASP CRS, elles sont systématiquement bloquées (403 Forbidden).
+
+Démonstration en direct, avant et après : WAF désactivé, l'attaque simulée passe (200 OK) ; WAF réactivé, la même requête est bloquée (403) et apparaît dans le journal d'audit.
+
+Pare-feu par couche TCP/IP (partie théorique) : filtrage de paquets et ACL (couche internet), pare-feu à états (transport), pare-feu applicatif ou WAF (application), filtrage MAC et segmentation (accès réseau, par exemple VLAN et port security). Types de pare-feu présentés : filtrage de paquets sans état, à états, applicatif ou proxy, WAF.
+
+Message clé : aucune solution seule ne suffit. pfSense arrête les attaques réseau, ModSecurity arrête les attaques applicatives ; ensemble, ils forment une défense en profondeur à deux niveaux.
+
+Compétences : installation et configuration de pfSense, déploiement de ModSecurity et de l'OWASP CRS sur Apache, rédaction de règles et de configuration WAF, tests offensifs en laboratoire, lecture des journaux d'audit, présentation orale et démonstration technique.
+
+=====================================================
+Projet SMD — analyse de données, segmentation clients et dashboard marketing IA
+=====================================================
+Résumé : projet de data science et de business intelligence réalisé en équipe de six personnes. Il propose une chaîne complète d'analyse : préparation et exploration des données, analyse descriptive, segmentation des clients, machine learning, analyse des performances marketing, analyse des ventes et des produits, puis présentation des résultats dans un tableau de bord interactif Streamlit.
+
+Livrables : un notebook Jupyter (étapes d'analyse et de modélisation) et une application Streamlit (dashboard.py), avec des données sources (clients, ventes, produits, campagnes marketing) et des résultats produits (clients segmentés, personas).
+
+Étapes d'analyse du notebook : importation des données, nettoyage et préparation, analyse exploratoire (avec rapports de profilage ydata-profiling), visualisation, standardisation des variables, segmentation des clients, réduction de dimension avec PCA, classification, régression, évaluation des modèles.
+Algorithmes : KMeans et clustering hiérarchique (AgglomerativeClustering) pour la segmentation ; régression logistique et Random Forest pour la classification ; Random Forest pour la régression.
+
+Segmentation et personas : les clients sont regroupés par comportement (par exemple âge et dépenses totales), chaque groupe reçoit un numéro de cluster, puis les clusters sont interprétés sous forme de personas marketing (nom, effectif, description) pour aider à la décision.
+
+Dashboard Streamlit (« Dashboard Marketing IA », module 8 : dashboard marketing interactif), organisé en quatre parties :
+- Vue d'ensemble : nombre de clients, revenu total, budget marketing, ROI moyen.
+- Segmentation clients : filtre par cluster K-Means, indicateurs des segments (nombre de clients, dépense moyenne, nombre moyen d'achats), tableau des clients, personas, nuage de points âge / dépenses totales (en euros) coloré par cluster, profil moyen de chaque cluster.
+- Performance des campagnes : filtre par canal, indicateurs marketing, tableau des campagnes, ROI par canal, CPA par canal, CTR et taux de conversion comparés.
+- Ventes et produits : nombre de ventes, revenu total, quantités vendues, tableau des ventes, revenu par catégorie (ventes jointes aux produits par identifiant produit), catégorie la plus performante.
+Les filtres recalculent automatiquement les indicateurs et les tableaux. Le dashboard fait aussi une analyse automatique : il identifie le canal au meilleur ROI moyen, le canal au CPA moyen le plus faible et la catégorie qui génère le plus de revenu.
+
+Indicateurs et formules :
+- CTR = clics / impressions × 100.
+- Taux de conversion = conversions / clics × 100.
+- CPA = budget / conversions.
+- Chiffre d'affaires = quantité × prix de vente.
+- ROI estimé (%) = (conversions × revenu moyen − budget) / budget × 100, avec protection contre la division par zéro. C'est une estimation, pas un ROI financier réel.
+
+Limites relevées par l'équipe : le ROI estimé n'est pas un ROI financier réel, la qualité de la segmentation dépend des variables choisies, les clusters doivent être interprétés à partir de leurs caractéristiques, un CTR élevé ne garantit pas une conversion élevée, un CPA faible ne signifie pas que la campagne est la plus rentable (les indicateurs se lisent ensemble), et les résultats de machine learning doivent être validés avant toute décision importante.
+
+Technologies et compétences : Python, pandas, NumPy, Matplotlib, scikit-learn, ydata-profiling, Streamlit, Jupyter ; segmentation (KMeans, clustering hiérarchique, PCA), classification et régression, indicateurs marketing, visualisation et tableau de bord, travail en équipe de six, documentation (README complet avec installation, dépannage et bonnes pratiques).
+
+=====================================================
 HydroSmart — jardin intelligent (objets connectés)
+=====================================================
 Prototype de petit jardin intelligent, réalisé en groupe, avec un microcontrôleur ESP32.
 - Mesure la température de l'environnement et l'humidité du sol.
 - Arrosage automatique : la pompe s'ouvre quand l'humidité du sol passe sous 30 % ou quand la température est trop élevée, et arrose jusqu'à atteindre 90 % d'humidité.
 - Interface web : affiche la température et l'humidité, et permet de programmer l'arrosage automatique à une heure fixe (par exemple tous les jours à 6 h).
 Technologies : ESP32, capteurs de température et d'humidité du sol, pompe, interface web.
 
-AquaFlow — distributeur sans contact pour le lavage et le séchage des mains
-Prototype réalisé en groupe, avec un ESP32 et une mini-pompe.
-- Un capteur à ultrasons détecte la main entre 2 et 20 cm : la pompe se déclenche pour laver, le ventilateur pour sécher.
-- Application avec deux modes (laver les mains ou sécher les mains), commandables par un bouton ou par commande vocale.
-- Affichage de l'état de l'ESP32, en ligne ou hors ligne. L'ESP32 envoie un compteur « heartbeat » toutes les deux secondes à Firebase Realtime Database. L'interface, reliée à Firebase par WebSocket, affiche hors ligne si le compteur n'évolue pas pendant six secondes.
-- Icône animée : un ventilateur en mode séchage, de l'eau en mode lavage.
-- Mode clair et mode nuit, affichage de la distance mesurée, bouton pour activer ou désactiver le micro.
-Technologies : ESP32, capteur à ultrasons, mini-pompe, Firebase Realtime Database, WebSocket, commande vocale.
+=====================================================
+Autres projets de formation
+=====================================================
+Data science (IA) : projet d'analyse de données et de data science. Recherche d'un jeu de données de santé, nettoyage et traitement, puis prédiction avec du machine learning.
 
-Protection d'un serveur web (cybersécurité)
-Projet réalisé à deux.
-- Protection d'un serveur web contre les injections, la force brute et d'autres attaques.
-- Installation de deux pare-feu : ModSecurity (pare-feu applicatif web) et pfSense.
-- Environnement de test en machines virtuelles. Les attaques sont simulées depuis Kali Linux : force brute, déni de service (DDoS), scan de ports avec Nmap, et prise de contrôle à distance d'une machine cible par SSH.
-Compétences : défense d'un serveur web, règles de pare-feu, simulation d'attaques en laboratoire, analyse du trafic.
+DevOps : projet avec Jenkins, Docker, Git, GitHub et GitHub Actions : pipeline d'intégration et de livraison continues.
 
-Data science (IA)
-Projet d'analyse de données et de data science : recherche d'un jeu de données de santé, nettoyage et traitement, puis prédiction avec du machine learning.
+Architecture logicielle : projet de conception de l'architecture d'un logiciel.
 
-DevOps
-Projet avec Jenkins, Docker, Git, GitHub et GitHub Actions : pipeline d'intégration et de livraison continues.
-
-Architecture logicielle
-Projet de conception de l'architecture d'un logiciel.
+=====================================================
+Ce que ces projets montrent du profil
+=====================================================
+- Il aime relier plusieurs domaines : objets connectés (ESP32, capteurs, cloud temps réel), développement web, cybersécurité défensive et offensive en laboratoire, IA et DevOps.
+- Il sait mener un projet de bout en bout : conception, prototypage, tests mesurés, déploiement, puis documentation (rapports et tutoriel pas à pas pour que d'autres puissent reproduire le travail).
+- Il valide ses choix par des tests comparatifs avant/après (avec et sans protection) et sait identifier les limites d'un dispositif.
