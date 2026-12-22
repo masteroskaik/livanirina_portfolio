@@ -1,50 +1,105 @@
 Questions fréquentes sur Razafimahatratra Livanirina Bernardin
 
 Question : Qui est Livanirina ?
-Réponse : Razafimahatratra Livanirina Bernardin est étudiant en Master 1 en Intelligence Artificielle à l'École Nationale d'Informatique (ENI) de Fianarantsoa, à Madagascar, parcours Objets Connectés et Cybersécurité. Il est aussi le fondateur de M'Ôskaik Studio. Son profil relie ingénierie logicielle fullstack (web et mobile), automatisation, IA appliquée et cybersécurité. Il a aussi une expérience de technicien en réparation électronique et informatique (2019-2025).
+Réponse : Razafimahatratra Livanirina Bernardin est étudiant en Master 1 en Intelligence Artificielle à l'École Nationale d'Informatique (ENI) de Fianarantsoa, à Madagascar, parcours Objets Connectés et Cybersécurité. Il est le fondateur de M'Ôskaik Studio. Son profil relie ingénierie logicielle fullstack (web et mobile), DevOps, IA appliquée et cybersécurité.
 
 Question : Est-il disponible pour une alternance, un stage, un emploi ou des missions ?
-Réponse : Oui. Il est ouvert aux opportunités d'alternance, de stage, de poste junior ou de missions techniques dans les domaines de l'IA appliquée, de la data, du DevOps, du développement fullstack et de la cybersécurité. Le moyen le plus direct de le contacter est la section Contact du portfolio.
+Réponse : Oui, il est disponible dès maintenant. Il est ouvert aux opportunités d'alternance, de stage, de poste junior ou de missions techniques dans les domaines de l'IA appliquée, de la data, du DevOps, du développement fullstack et de la cybersécurité. Le moyen le plus direct de le contacter est la section Contact du portfolio.
 
 Question : Quel est son niveau d'études actuel et quand passe-t-il en Master 2 ?
 Réponse : Il est en Master 1 (parcours Objets Connectés et Cybersécurité) à l'ENI de Fianarantsoa. Le passage en Master 2 est prévu en 2027.
 
-Question : Quel est son parcours de formation complet ?
-Réponse : Licence (LAPEN) en physique-chimie de 2020 à 2023, puis Master (MAPEN) en physique-chimie de 2023 à 2025 à l'École Normale Supérieure (ENS), avec trois ans d'enseignement de la physique-chimie à partir de 2022 au COPEC de Fianarantsoa, puis Master 1 en Intelligence Artificielle à l'École Nationale d'Informatique (ENI) de Fianarantsoa, parcours Objets Connectés et Cybersécurité, avec un passage en Master 2 prévu en 2027. Ce double parcours scientifique lui apporte une solide culture scientifique, de la rigueur, de l'aisance pour expliquer des notions complexes et le goût de la transmission et de la documentation.
+Question : Quel est son parcours de formation complet ? Quels sont ses diplômes académiques ?
+Réponse : Licence (LAPEN) en physique-chimie de 2020 à 2023, puis Master (MAPEN) en physique-chimie de 2023 à 2025 à l'École Normale Supérieure (ENS), avec trois ans d'enseignement de la physique-chimie à partir de 2022 au COPEC de Fianarantsoa, puis Master 1 en Intelligence Artificielle à l'ENI de Fianarantsoa (parcours Objets Connectés et Cybersécurité), avec un passage en Master 2 prévu en 2027.
 
-Question : Quel est son parcours à l'ENS ou École Normale Supérieure ? A-t-il étudié à l'ENS ou École Normale Supérieure ?
-Réponse : Oui. Livanirina a fait une Licence (LAPEN) en physique-chimie de 2020 à 2023, puis un Master (MAPEN) en physique-chimie de 2023 à 2025, à l'École Normale Supérieure (ENS). Il a ensuite rejoint l'ENI pour se spécialiser en informatique et en intelligence artificielle (Master 1 en cours).
+Question : Quel est son parcours à l'ENS ou École Normale Supérieure ? A-t-il étudié à l'ENS ?
+Réponse : Oui. Livanirina a fait une Licence (LAPEN) en physique-chimie de 2020 à 2023, puis un Master (MAPEN) en physique-chimie de 2023 à 2025, à l'École Normale Supérieure (ENS). Il a ensuite rejoint l'ENI pour se spécialiser en informatique et en intelligence artificielle.
+
+Question : Que faisait-il avant d'entrer à l'ENI ? Quel était son parcours avant l'ENI ?
+Réponse : Avant l'ENI, il a suivi un parcours scientifique en physique-chimie à l'ENS (Licence LAPEN puis Master MAPEN) et il a enseigné la physique-chimie pendant trois ans, à partir de 2022, au COPEC de Fianarantsoa. Il a aussi une expérience de technicien en réparation électronique et informatique (2019-2025).
+
+Question : A-t-il de l'expérience dans l'enseignement ?
+Réponse : Oui. Il a enseigné la physique-chimie pendant trois ans, à partir de 2022, au COPEC de Fianarantsoa. Cette expérience lui donne de la rigueur et une aisance pour expliquer des notions complexes et documenter ses projets.
 
 Question : Où vit-il et dans quelles langues travaille-t-il ?
-Réponse : Il vit et travaille à Fianarantsoa, à Madagascar. Sa langue maternelle est le malgache. Il maîtrise le français (niveau académique et professionnel, avec une préparation au DELF B2) et utilise l'anglais dans la documentation technique, le code et la veille.
+Réponse : Il vit et travaille à Fianarantsoa, à Madagascar. Sa langue maternelle est le malgache. Il parle couramment le français (DELF B2) et utilise l'anglais technique (niveau intermédiaire) dans la documentation, le code et la veille.
+
+Question : Quelle est sa situation personnelle ? Est-il marié ?
+Réponse : Livanirina est célibataire.
 
 Question : Quels sont ses principaux domaines de compétences ?
 Réponse :
 - Développement web et mobile : FastAPI, Python, Node.js, React, Next.js, Laravel, Flutter et Dart, HTML et CSS.
-- Bases de données : PostgreSQL (dont pgvector), MySQL, Firebase (Firestore et Realtime Database), MongoDB, SQLite.
-- DevOps et déploiement : Git et GitHub Actions, Docker, Kubernetes, Terraform, Jenkins, CI/CD, Linux (Kali Linux, Debian, Ubuntu), déploiements cloud (Vercel, Render, Cloudflare Workers, hébergement mutualisé).
-- IA et data : pipelines d'extraction et de traitement de données, LLM, RAG, agents, machine learning (Pandas, NumPy, scikit-learn), explicabilité des modèles, MLOps.
-- Cybersécurité et IoT : veille sur les menaces (CTI), corrélation d'IOC et de TTP, pare-feu et défense périmétrique (pfSense, ModSecurity avec OWASP CRS), analyse de journaux, prototypage ESP32.
+- Bases de données : PostgreSQL (dont pgvector), MySQL, Firebase (Firestore), MongoDB, SQLite.
+- DevOps et déploiement : Git et GitHub Actions, Docker, Kubernetes, Terraform, Jenkins, CI/CD, Linux, déploiements sur Vercel, Render, Cloudflare Workers et hébergement cPanel.
+- IA et data : pipelines de données, LLM, RAG, agents, machine learning, explicabilité des modèles, MLOps, détection d'anomalies.
+- Cybersécurité et IoT : veille sur les menaces (CTI), pfSense, ModSecurity, Kali Linux, SIEM, prototypage ESP32.
 
 Question : Quels sont ses projets les plus représentatifs ?
 Réponse :
-- Plateforme CTI : projet de Cyber Threat Intelligence avec collecte idempotente, normalisation (inspirée de STIX 2.1), corrélation d'IOC et de TTP, scoring explicable et exposition par API.
-- Agent 4617 : pipeline automatisé de collecte d'offres d'emploi et de génération de candidatures (Telegram, OCR, NLP, API et interface web).
-- Algora : application d'apprentissage de la complexité algorithmique (web et Android).
-- AGRO PASS : application mobile Flutter et Firebase de billetterie et de vérification de présence par QR code.
-- Projets de l'ENI : AquaFlow (système IoT de lavage et séchage des mains), HydroSmart (jardin intelligent avec ESP32), projet SMD (segmentation clients et dashboard marketing), gestion de cours (gp5_matieres) et laboratoires pfSense et ModSecurity.
+- Plateforme CTI : plateforme de Cyber Threat Intelligence de bout en bout (projet de fin d'études).
+- Agent 4617 : agent de veille emploi propulsé par l'IA.
+- AGRO PASS : application mobile de contrôle d'accès, utilisée en production par 460 étudiants.
+- Algora : application mobile d'apprentissage de l'algorithmique avec assistant IA.
+- Kinga Download : gestionnaire de téléchargement en cours de développement (projet personnel).
+- Projets de l'ENI : AquaFlow (IoT), HydroSmart (jardin intelligent), projet SMD (segmentation clients et dashboard marketing), laboratoires pfSense et ModSecurity.
+
+Question : Que fait la plateforme CTI ?
+Réponse : Elle collecte huit sources publiques de menaces, les relie aux actifs et aux journaux d'une organisation, calcule un score de risque explicable selon six critères pondérés, puis déclenche des alertes accompagnées d'actions recommandées. Elle diffuse les résultats vers STIX, TAXII et TheHive. Elle compte 80 tests automatisés, quatre rôles contrôlés côté serveur et un assistant IA limité à sa base de connaissances.
+
+Question : Que fait Agent 4617 ?
+Réponse : Il collecte des offres d'emploi (Telegram, France Travail, import manuel avec OCR), garde celles des domaines Data, IA, DevOps et cybersécurité, les analyse avec une IA, calcule un score d'adéquation de 0 à 100 % avec le profil, puis prépare le CV, la lettre et le message de candidature adaptés. Il compte 243 tests automatisés et une CI/CD GitHub Actions.
+
+Question : Que fait AGRO PASS ?
+Réponse : AGRO PASS est une application mobile Flutter et Firebase de gestion des paiements et des entrées pour l'événement universitaire Agro 2026. Elle scanne les badges QR, détecte les doubles entrées et offre un tableau de bord en temps réel. Elle a été utilisée en production avec 460 étudiants. C'est une mission freelance réalisée sous M'Ôskaik Studio.
+
+Question : Que fait Algora ?
+Réponse : Algora est une application Android d'apprentissage pour le cours d'Algorithmique et Complexité du Master 1 IA. Elle intègre un assistant IA bilingue français et malgache qui corrige le pseudocode et refuse les questions hors sujet, avec un backend sur Cloudflare Workers KV.
+
+Question : Quelle est son expérience professionnelle en entreprise ?
+Réponse : Il a fait un stage de perfectionnement d'un mois comme développeur web et DevOps chez Anosy TV et Radiocommunications, à Madagascar. Il y a conçu et mis en ligne le site web de l'entreprise : backend Laravel avec API REST authentifiée, interfaces React, tests PHPUnit, conteneurisation Docker, pipeline CI/CD GitHub Actions et déploiement sur hébergement cPanel avec HTTPS. Il a reçu un certificat de réussite.
+
+Question : A-t-il fait des missions freelance ?
+Réponse : Oui, sous M'Ôskaik Studio : développement web, mobile, IA et sécurité. L'application AGRO PASS, gérée en production pour 460 étudiants lors d'un événement en direct, en est un exemple.
 
 Question : Quelle est son expérience concrète en cybersécurité ?
-Réponse : Il a mené des projets pratiques de défense réseau et web : configuration de pfSense et de ModSecurity avec l'OWASP Core Rule Set, scénarios de test depuis Kali Linux (scans Nmap, SYN flood, force brute SSH, injections SQL, XSS, RCE, LFI), analyse des journaux, et conception d'une plateforme CTI. Ces travaux relèvent de la formation, de l'expérimentation et de projets personnels, et non d'un poste en entreprise.
+Réponse : Il a mené des projets pratiques de défense réseau et web : configuration de pfSense et de ModSecurity avec l'OWASP Core Rule Set, scénarios de test depuis Kali Linux (scans Nmap, SYN flood, force brute SSH, injections SQL, XSS, RCE, LFI), analyse des journaux, et conception d'une plateforme CTI. Ces travaux relèvent de la formation, de l'expérimentation et de projets personnels.
 
 Question : Quelle est son expérience en IA et en data ?
-Réponse : Il a conçu des workflows d'agents et d'automatisation (Agent 4617), des modèles prédictifs sur données tabulaires (dont un projet orienté santé et un prédicteur sportif en Python), un projet de segmentation et de dashboard marketing (KMeans, PCA, Streamlit), et suivi des formations en ligne : Kaggle Learn sur l'explicabilité des modèles (Machine Learning Explainability, septembre 2026), freeCodeCamp Python et ANSSI SecNumAcadémie.
+Réponse : Il a conçu des workflows d'agents et d'automatisation (Agent 4617), des architectures RAG, des modèles prédictifs sur données tabulaires (dont un projet orienté santé et un prédicteur sportif en Python), un projet de segmentation et de dashboard marketing (KMeans, PCA, Streamlit), et suivi une formation Kaggle Learn sur l'explicabilité des modèles.
+
+Question : Quelle est son expérience en IoT et objets connectés ?
+Réponse : Il a réalisé AquaFlow, un système sans contact de lavage et de séchage des mains avec ESP32, capteur à ultrasons, Firebase et une interface web à commande vocale, documenté par un tutoriel de 52 pages. Il a aussi réalisé HydroSmart, un jardin intelligent avec ESP32.
+
+Question : Est-il mobile ? Accepte-t-il le télétravail, les déplacements ou un déménagement ?
+Réponse : Oui, sur les trois points. Livanirina accepte le télétravail, les déplacements et un déménagement si le poste l'exige.
+
+Question : A-t-il le permis de conduire ?
+Réponse : Non, il n'a pas le permis de conduire.
+
+Question : Quel est son projet professionnel ? Que souhaite-t-il faire ?
+Réponse : Son objectif est de devenir spécialiste dans les domaines actuels de l'intelligence artificielle et de la cybersécurité, en s'appuyant sur ses compétences de développement fullstack et de DevOps.
+
+Question : Que fait Kinga Download ? Sur quoi travaille-t-il en ce moment ?
+Réponse : Kinga Download est un projet personnel de gestionnaire de téléchargement, dans l'esprit d'IDM (Internet Download Manager). Il est développé depuis environ six mois et n'est pas encore terminé. Il combine Flutter, C++, Node.js et une extension de navigateur en JavaScript, HTML et CSS.
+
+Question : Quels sont ses centres d'intérêt ?
+Réponse : La veille technologique et l'intelligence artificielle, la lecture scientifique et technique, et la cybersécurité (CTI, CVE, MITRE ATT&CK).
+
+Question : Quelles certifications et formations en ligne a-t-il ?
+Réponse :
+- Python, freeCodeCamp (février 2026, environ 300 heures).
+- Développement Fullstack JavaScript, Full Stack Open de l'Université d'Helsinki.
+- Cybersécurité, Orange Digital Center (octobre 2026).
+- Cybersécurité, SecNumacadémie de l'ANSSI (février 2026).
+- Python, Kaggle Learn (janvier 2026).
+- Machine Learning Explainability, Kaggle Learn (septembre 2026).
 
 Question : Sait-il travailler en équipe et documenter ses projets ?
-Réponse : Oui. Plusieurs réalisations de l'ENI (AquaFlow, HydroSmart, projets pfSense, projet SMD) ont été menées en groupe, avec répartition des rôles, rapports techniques, schémas et démonstrations en direct. Il a aussi rédigé un tutoriel complet de 52 pages pour reproduire AquaFlow.
+Réponse : Oui. Plusieurs réalisations de l'ENI (AquaFlow, HydroSmart, projets pfSense, projet SMD) ont été menées en groupe, avec répartition des rôles, rapports techniques, schémas et démonstrations en direct. Il a rédigé un tutoriel complet de 52 pages pour reproduire AquaFlow.
 
 Question : Que fait M'Ôskaik Studio ?
-Réponse : M'Ôskaik Studio est la structure indépendante de Livanirina dédiée au développement d'applications web et mobiles, d'outils logiciels et IA, de prototypes et de design graphique (identités visuelles, interfaces, supports).
+Réponse : M'Ôskaik Studio est la structure indépendante de Livanirina dédiée au développement d'applications web et mobiles, d'outils logiciels et IA, de prototypes et de design graphique.
 
 Question : Comment le contacter ?
 Réponse : Via la section Contact du portfolio, qui centralise ses coordonnées et ses liens professionnels.
