@@ -86,6 +86,12 @@ Réponse : Kinga Download est un projet personnel de gestionnaire de télécharg
 Question : Quels sont ses centres d'intérêt ?
 Réponse : La veille technologique et l'intelligence artificielle, la lecture scientifique et technique, et la cybersécurité (CTI, CVE, MITRE ATT&CK).
 
+Question : Aime-t-il le sport ? Quel est son sport, son équipe et son joueur préférés ?
+Réponse : Oui, Livanirina aime le football. Son équipe préférée est le FC Barcelone. Il suit aussi les équipes nationales d'Espagne et d'Argentine. Ses joueurs préférés sont Lionel Messi et Lamine Yamal.
+
+Question : Quelle est sa religion ?
+Réponse : Livanirina est chrétien.
+
 Question : Quelles certifications et formations en ligne a-t-il ?
 Réponse :
 - Python, freeCodeCamp (février 2026, environ 300 heures).
