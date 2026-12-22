@@ -42,3 +42,4 @@ Optionnel : définir `NEXT_PUBLIC_SITE_URL` (voir `.env.example`) pour les balis
 - Route : `src/app/api/assistant/route.ts` — flux en continu, limite 8 questions/min/IP, 500 caractères max.
 - Base de connaissances : données du portfolio + fichiers `.md`/`.txt` de `src/knowledge/` (README des projets, « À propos »). Recherche BM25 (LangChain text splitters).
 - Variable Vercel obligatoire : `GROQ_API_KEY` (optionnel : `GROQ_MODEL`).
+- Fournisseurs : `GEMINI_API_KEY` (principal, modèle `gemini-3.5-flash-lite` par défaut, réglable avec `GEMINI_MODEL`), puis `GROQ_API_KEY` en secours. Si le premier échoue ou atteint son quota, l'assistant bascule sur le second.

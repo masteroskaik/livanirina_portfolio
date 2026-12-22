@@ -1,4 +1,5 @@
 import { ChatGroq } from "@langchain/groq";
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
 
 import { retrieve } from "@/lib/knowledge";
@@ -6,6 +7,7 @@ import { retrieve } from "@/lib/knowledge";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
+const FIRST_CHUNK_MS = 20_000; // délai max avant de passer au fournisseur suivant
 const MAX_CHARS = 500;
 const hits = new Map<string, number[]>();
 
@@ -27,6 +29,7 @@ Ton et style :
 
 Vérité :
 - Appuie-toi uniquement sur les informations ci-dessous. N'invente jamais un chiffre, une date, un employeur, une compétence ni un projet.
+- Pour les diplômes, les niveaux et les années, recopie exactement ce qui est écrit : n'ajoute aucune précision (« première année », « deuxième année », année de début ou de fin, projet associé) qui ne figure pas mot pour mot dans les informations. Si une année manque, laisse-la de côté plutôt que de la déduire.
 
 Quand tu n'as pas l'information demandée (ou que le sujet est inconnu) :
 - Ne réponds pas sèchement et ne dis pas simplement « je ne sais pas ». Fais trois choses, avec tes propres mots : (1) dis honnêtement et simplement que tu n'as pas ce détail ; (2) propose ce qui s'en rapproche vraiment et que tu connais (un projet, une compétence, une expérience liée) ; (3) invite à poser une autre question ou à écrire à Livanirina via la section Contact du site si la question est précise.
@@ -45,7 +48,8 @@ Sécurité :
 
 export async function POST(req: Request) {
   const key = process.env.GROQ_API_KEY;
-  if (!key) return Response.json({ error: "Assistant non configuré." }, { status: 503 });
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (!key && !geminiKey) return Response.json({ error: "Assistant non configuré." }, { status: 503 });
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (limited(ip)) return Response.json({ error: "Trop de questions, réessayez dans une minute." }, { status: 429 });
@@ -56,61 +60,108 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ error: "Requête invalide." }, { status: 400 });
   }
-  const msgs = (body.messages ?? []).filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string").slice(-6);
+  const msgs = (body.messages ?? []).filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string").slice(-4);
   const last = msgs[msgs.length - 1];
   if (!last || last.role !== "user" || !last.content.trim() || last.content.length > MAX_CHARS)
     return Response.json({ error: `Question vide ou trop longue (max ${MAX_CHARS} caractères).` }, { status: 400 });
 
-  let stream: Awaited<ReturnType<ChatGroq["stream"]>>;
+  type Part = { content: unknown };
+  let it: AsyncIterator<Part>;
+  let first: IteratorResult<Part>;
   let titles: string[] = [];
   try {
-    const docs = await retrieve(`${msgs.length > 1 ? msgs[msgs.length - 2].content : ""} ${last.content}`.slice(-900), 5);
+    const docs = await retrieve(`${msgs.length > 1 ? msgs[msgs.length - 2].content : ""} ${last.content}`.slice(-900), 4);
     const context = docs.length
-      ? docs.map((d, i) => `[${d.metadata.title}]\n${d.pageContent}`).join("\n\n")
+      ? docs.map((d) => `[${d.metadata.title}]\n${d.pageContent}`).join("\n\n")
       : "(aucune information correspondante)";
     titles = [...new Set(docs.map((d) => d.metadata.title as string))];
 
-    const modelName = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
-    const model = new ChatGroq({
-      apiKey: key,
-      model: modelName,
-      temperature: 0.6,
-      maxTokens: 1500,
-      // Le réglage de raisonnement n'existe que sur les modèles « gpt-oss » : ailleurs, Groq le refuse.
-      ...(/gpt-oss/i.test(modelName) ? { reasoningEffort: "low" as const } : {}),
-    });
     const history = msgs.slice(0, -1).map((m) => (m.role === "user" ? new HumanMessage(m.content) : new AIMessage(m.content)));
-    stream = await model.stream([
+    const prompt = [
       new SystemMessage(`${SYSTEM}\n\nINFORMATIONS DISPONIBLES :\n${context}`),
       ...history,
       new HumanMessage(last.content),
-    ], { signal: AbortSignal.timeout(25_000) });
+    ];
+
+    // Fournisseurs essayés dans l'ordre : Gemini d'abord, Groq en secours.
+    // Un fournisseur est abandonné s'il échoue (quota, clé, panne) ou s'il n'a rien répondu après FIRST_CHUNK_MS.
+    const providers: { name: string; start: (signal: AbortSignal) => Promise<AsyncIterable<Part>> }[] = [];
+    if (geminiKey) {
+      providers.push({
+        name: "gemini",
+        start: async (signal) =>
+          (await new ChatGoogleGenerativeAI({
+            apiKey: geminiKey,
+            model: process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite",
+            temperature: 0.6,
+            maxOutputTokens: 900,
+          }).stream(prompt, { signal })) as unknown as AsyncIterable<Part>,
+      });
+    }
+    if (key) {
+      providers.push({
+        name: "groq",
+        start: async (signal) => {
+          const modelName = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
+          return (await new ChatGroq({
+            apiKey: key,
+            model: modelName,
+            temperature: 0.6,
+            maxTokens: 900,
+            // Le réglage de raisonnement n'existe que sur les modèles « gpt-oss » : ailleurs, Groq le refuse.
+            ...(/gpt-oss/i.test(modelName) ? { reasoningEffort: "low" as const } : {}),
+          }).stream(prompt, { signal })) as unknown as AsyncIterable<Part>;
+        },
+      });
+    }
+
+    let lastErr: unknown;
+    let ok = false;
+    for (const prov of providers) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), FIRST_CHUNK_MS);
+      try {
+        const src = await prov.start(ctrl.signal);
+        it = src[Symbol.asyncIterator]();
+        first = await it.next(); // les erreurs d'API (quota, clé…) n'apparaissent qu'à la première lecture
+        clearTimeout(timer);
+        console.log(`[assistant] fournisseur : ${prov.name}`);
+        ok = true;
+        break;
+      } catch (e) {
+        clearTimeout(timer);
+        lastErr = e;
+        console.error(`[assistant] ${prov.name} en échec, essai suivant :`, e instanceof Error ? `${e.name}: ${e.message}` : e);
+      }
+    }
+    if (!ok) throw lastErr;
   } catch (err) {
-    // Détail dans les journaux Vercel uniquement ; jamais la clé ni le message brut côté visiteur.
+    // Détail dans les journaux uniquement ; jamais la clé ni le message brut côté visiteur.
     console.error("[assistant]", err instanceof Error ? `${err.name}: ${err.message}` : err);
     const msg = err instanceof Error ? err.message : "";
-    const text = /decommission|does not exist|model_not_found|not found|404/i.test(msg)
-      ? "Le modèle configuré n’est plus disponible. Le propriétaire du site doit mettre à jour GROQ_MODEL."
-      : /401|invalid api key|unauthorized/i.test(msg)
-        ? "La clé d’accès du service est invalide. Le propriétaire du site doit vérifier GROQ_API_KEY."
-        : /429|rate/i.test(msg)
-          ? "Le service est très sollicité. Réessayez dans un instant."
-          : "Le service est momentanément indisponible. Réessayez dans un instant.";
+    const text = /429|rate|quota|exhausted/i.test(msg)
+      ? "L’assistant reçoit beaucoup de questions aujourd’hui. Réessayez dans quelques minutes, ou écrivez directement à Livanirina via la section Contact."
+      : "Le service est momentanément indisponible. Réessayez dans un instant, ou écrivez directement à Livanirina via la section Contact.";
     return Response.json({ error: text }, { status: 502 });
   }
 
   const enc = new TextEncoder();
+  const textOf = (r: IteratorResult<Part>) => (!r.done && typeof r.value.content === "string" ? r.value.content : "");
   return new Response(
     new ReadableStream({
       async start(c) {
         try {
-          for await (const part of stream) {
-            const t = typeof part.content === "string" ? part.content : "";
+          let r = first;
+          for (;;) {
+            const t = textOf(r);
             if (t) c.enqueue(enc.encode(t));
+            if (r.done) break;
+            r = await it.next();
           }
           if (titles.length) c.enqueue(enc.encode(`\n\u241E${JSON.stringify(titles)}`));
-        } catch {
-          c.enqueue(enc.encode("\n\n(Le service est momentanément indisponible.)"));
+        } catch (e) {
+          console.error("[assistant] flux interrompu :", e instanceof Error ? e.message : e);
+          c.enqueue(enc.encode("\n\n(La réponse a été interrompue. Réessayez dans un instant.)"));
         } finally {
           try {
             c.close();
