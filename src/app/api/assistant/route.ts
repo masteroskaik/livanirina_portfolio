@@ -70,7 +70,11 @@ export async function POST(req: Request) {
   let first: IteratorResult<Part>;
   let titles: string[] = [];
   try {
-    const docs = await retrieve(`${msgs.length > 1 ? msgs[msgs.length - 2].content : ""} ${last.content}`.slice(-900), 4);
+    // Requête de recherche : la question actuelle (comptée deux fois) + la question utilisateur précédente.
+    // Jamais les réponses de l'assistant : leur vocabulaire générique noie les mots-clés de la question.
+    const prevUser = msgs.slice(0, -1).reverse().find((m) => m.role === "user")?.content ?? "";
+    const q = `${last.content} ${last.content} ${prevUser.slice(0, 200)}`.slice(0, 900);
+    const docs = await retrieve(q, 4);
     const context = docs.length
       ? docs.map((d) => `[${d.metadata.title}]\n${d.pageContent}`).join("\n\n")
       : "(aucune information correspondante)";
