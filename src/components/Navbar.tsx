@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { navItems, site } from "@/data/site";
 import { cx } from "@/lib/cx";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -64,6 +65,7 @@ export function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <ThemeToggle />
           <a className="btn btn-ghost btn-sm" href={site.cv} download>
             <i className="fa-solid fa-download" aria-hidden="true" />
             <span>CV</span>

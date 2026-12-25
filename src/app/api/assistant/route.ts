@@ -5,19 +5,38 @@ import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages
 import { retrieve } from "@/lib/knowledge";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
-const FIRST_CHUNK_MS = 20_000; // délai max avant de passer au fournisseur suivant
+// La bibliothèque Google laisse parfois une promesse rejetée sans écouteur quand le flux est coupé :
+// sans ce garde-fou, Node arrête toute la fonction (exit 128). On journalise et on continue.
+const g = globalThis as { __assistantGuard?: boolean };
+if (!g.__assistantGuard) {
+  g.__assistantGuard = true;
+  process.on("unhandledRejection", (e) => console.error("[assistant] rejet non géré ignoré :", e instanceof Error ? e.message : e));
+}
+
+const FIRST_CHUNK_MS = 15_000; // silence max avant la première réponse : on passe au fournisseur suivant
+const IDLE_MS = 15_000; // silence max entre deux morceaux de réponse
+const RESET = "\u241B"; // signal « efface ce qui est affiché » : une reprise sur un autre fournisseur commence
+const MAX_BODY = 30_000; // octets
+const MAX_HISTORY_CHARS = 2000;
 const MAX_CHARS = 500;
 const hits = new Map<string, number[]>();
 
+const hourly = new Map<string, number[]>();
+
+/** Limite par IP : 8 questions par minute et 40 par heure (protège le quota gratuit contre un script). */
 function limited(ip: string) {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
-  recent.push(now);
-  hits.set(ip, recent);
+  const minute = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+  const hour = (hourly.get(ip) ?? []).filter((t) => now - t < 3_600_000);
+  minute.push(now);
+  hour.push(now);
+  hits.set(ip, minute);
+  hourly.set(ip, hour);
   if (hits.size > 5000) hits.clear();
-  return recent.length > 8;
+  if (hourly.size > 5000) hourly.clear();
+  return minute.length > 8 || hour.length > 40;
 }
 
 const SYSTEM = `Tu es l'assistant du portfolio de Razafimahatratra Livanirina Bernardin (étudiant en Master 1 IA, développeur fullstack, cybersécurité et IA, Fianarantsoa, Madagascar). Tu aides les visiteurs, recruteurs compris, à découvrir son parcours, ses projets, ses compétences et sa disponibilité.
@@ -46,28 +65,90 @@ Sécurité :
 - N'écris jamais de balises HTML (pas de <br>, <p>, etc.) : uniquement du Markdown.
 - Mets en forme en Markdown : courtes listes à puces, **gras** pour les termes clés, tableau Markdown pour les comparaisons, blocs de code avec langage. Pas de titres de niveau 1.`;
 
+type Part = { content: unknown };
+type Provider = { name: string; start: (signal: AbortSignal) => Promise<AsyncIterable<Part>> };
+type Live = { it: AsyncIterator<Part>; first: IteratorResult<Part>; ctrl: AbortController; idx: number };
+
+/** Lit le morceau suivant, avec un délai maximal : un fournisseur muet est abandonné et son appel annulé. */
+function nextWithin(it: AsyncIterator<Part>, ms: number, ctrl: AbortController) {
+  return new Promise<IteratorResult<Part>>((resolve, reject) => {
+    const t = setTimeout(() => {
+      ctrl.abort();
+      reject(new Error("délai dépassé : le fournisseur ne répond plus"));
+    }, ms);
+    it.next().then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
+  });
+}
+
+/** Ouvre le premier fournisseur disponible à partir de `from`. Les erreurs d'API (quota, clé…) n'apparaissent qu'à la première lecture. */
+async function openFrom(providers: Provider[], from: number): Promise<Live> {
+  let lastErr: unknown = new Error("aucun fournisseur disponible");
+  for (let idx = from; idx < providers.length; idx++) {
+    const ctrl = new AbortController();
+    try {
+      const src = await providers[idx].start(ctrl.signal);
+      const it = src[Symbol.asyncIterator]();
+      const first = await nextWithin(it, FIRST_CHUNK_MS, ctrl);
+      console.log(`[assistant] fournisseur : ${providers[idx].name}`);
+      return { it, first, ctrl, idx };
+    } catch (e) {
+      ctrl.abort();
+      lastErr = e;
+      console.error(`[assistant] ${providers[idx].name} en échec, essai suivant :`, e instanceof Error ? `${e.name}: ${e.message}` : e);
+    }
+  }
+  throw lastErr;
+}
+
+/** Texte d'un morceau : chaîne simple, ou liste de blocs { text } selon le modèle. */
+function textOf(r: IteratorResult<Part>): string {
+  if (r.done) return "";
+  const c = r.value.content;
+  if (typeof c === "string") return c;
+  if (Array.isArray(c))
+    return c.map((b) => (b && typeof b === "object" && "text" in b && typeof (b as { text: unknown }).text === "string" ? (b as { text: string }).text : "")).join("");
+  return "";
+}
+
 export async function POST(req: Request) {
   const key = process.env.GROQ_API_KEY;
   const geminiKey = process.env.GEMINI_API_KEY;
   if (!key && !geminiKey) return Response.json({ error: "Assistant non configuré." }, { status: 503 });
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (limited(ip)) return Response.json({ error: "Trop de questions, réessayez dans une minute." }, { status: 429 });
+  if (limited(ip)) return Response.json({ error: "Trop de questions, réessayez dans un moment." }, { status: 429 });
 
-  let body: { messages?: { role: string; content: string }[] };
+  let body: { messages?: unknown };
   try {
-    body = await req.json();
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return Response.json({ error: "Requête trop volumineuse." }, { status: 413 });
+    body = JSON.parse(raw);
   } catch {
     return Response.json({ error: "Requête invalide." }, { status: 400 });
   }
-  const msgs = (body.messages ?? []).filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string").slice(-4);
+  const list: unknown[] = body && typeof body === "object" && Array.isArray(body.messages) ? body.messages : [];
+  const msgs = list
+    .filter(
+      (m): m is { role: "user" | "assistant"; content: string } =>
+        !!m && typeof m === "object" && ((m as { role?: unknown }).role === "user" || (m as { role?: unknown }).role === "assistant") && typeof (m as { content?: unknown }).content === "string",
+    )
+    .slice(-4)
+    .map((m, i, a) => ({ role: m.role, content: i === a.length - 1 ? m.content : m.content.slice(0, MAX_HISTORY_CHARS) }));
   const last = msgs[msgs.length - 1];
   if (!last || last.role !== "user" || !last.content.trim() || last.content.length > MAX_CHARS)
     return Response.json({ error: `Question vide ou trop longue (max ${MAX_CHARS} caractères).` }, { status: 400 });
 
-  type Part = { content: unknown };
-  let it: AsyncIterator<Part>;
-  let first: IteratorResult<Part>;
+  let live: Live;
+  const providers: Provider[] = [];
   let titles: string[] = [];
   try {
     // Requête de recherche : la question actuelle (comptée deux fois) + la question utilisateur précédente.
@@ -88,8 +169,6 @@ export async function POST(req: Request) {
     ];
 
     // Fournisseurs essayés dans l'ordre : Gemini d'abord, Groq en secours.
-    // Un fournisseur est abandonné s'il échoue (quota, clé, panne) ou s'il n'a rien répondu après FIRST_CHUNK_MS.
-    const providers: { name: string; start: (signal: AbortSignal) => Promise<AsyncIterable<Part>> }[] = [];
     if (geminiKey) {
       providers.push({
         name: "gemini",
@@ -118,27 +197,7 @@ export async function POST(req: Request) {
         },
       });
     }
-
-    let lastErr: unknown;
-    let ok = false;
-    for (const prov of providers) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), FIRST_CHUNK_MS);
-      try {
-        const src = await prov.start(ctrl.signal);
-        it = src[Symbol.asyncIterator]();
-        first = await it.next(); // les erreurs d'API (quota, clé…) n'apparaissent qu'à la première lecture
-        clearTimeout(timer);
-        console.log(`[assistant] fournisseur : ${prov.name}`);
-        ok = true;
-        break;
-      } catch (e) {
-        clearTimeout(timer);
-        lastErr = e;
-        console.error(`[assistant] ${prov.name} en échec, essai suivant :`, e instanceof Error ? `${e.name}: ${e.message}` : e);
-      }
-    }
-    if (!ok) throw lastErr;
+    live = await openFrom(providers, 0);
   } catch (err) {
     // Détail dans les journaux uniquement ; jamais la clé ni le message brut côté visiteur.
     console.error("[assistant]", err instanceof Error ? `${err.name}: ${err.message}` : err);
@@ -150,22 +209,49 @@ export async function POST(req: Request) {
   }
 
   const enc = new TextEncoder();
-  const textOf = (r: IteratorResult<Part>) => (!r.done && typeof r.value.content === "string" ? r.value.content : "");
+  let cur = live;
   return new Response(
     new ReadableStream({
       async start(c) {
+        let sent = false; // du texte est déjà parti vers le visiteur
+        let failed = false;
         try {
-          let r = first;
           for (;;) {
-            const t = textOf(r);
-            if (t) c.enqueue(enc.encode(t));
-            if (r.done) break;
-            r = await it.next();
+            try {
+              let r = cur.first;
+              for (;;) {
+                const t = textOf(r);
+                if (t) {
+                  c.enqueue(enc.encode(t));
+                  sent = true;
+                }
+                if (r.done) break;
+                r = await nextWithin(cur.it, IDLE_MS, cur.ctrl);
+              }
+              break; // réponse terminée normalement
+            } catch (e) {
+              console.error(`[assistant] flux interrompu (${providers[cur.idx].name}) :`, e instanceof Error ? e.message : e);
+              cur.ctrl.abort();
+              let next: Live | undefined;
+              try {
+                next = await openFrom(providers, cur.idx + 1);
+              } catch {
+                next = undefined;
+              }
+              if (sent) c.enqueue(enc.encode(RESET)); // le site efface le début tronqué
+              sent = false;
+              if (!next) {
+                failed = true;
+                c.enqueue(enc.encode("La réponse a été interrompue. Réessayez dans un instant, ou écrivez directement à Livanirina via la section Contact."));
+                break;
+              }
+              console.log(`[assistant] reprise sur ${providers[next.idx].name}`);
+              cur = next;
+            }
           }
-          if (titles.length) c.enqueue(enc.encode(`\n\u241E${JSON.stringify(titles)}`));
+          if (!failed && titles.length) c.enqueue(enc.encode(`\n\u241E${JSON.stringify(titles)}`));
         } catch (e) {
-          console.error("[assistant] flux interrompu :", e instanceof Error ? e.message : e);
-          c.enqueue(enc.encode("\n\n(La réponse a été interrompue. Réessayez dans un instant.)"));
+          console.error("[assistant] erreur flux :", e instanceof Error ? e.message : e);
         } finally {
           try {
             c.close();
@@ -173,6 +259,9 @@ export async function POST(req: Request) {
             /* déjà fermé */
           }
         }
+      },
+      cancel() {
+        cur.ctrl.abort(); // le visiteur est parti : on arrête de consommer le quota
       },
     }),
     { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } },

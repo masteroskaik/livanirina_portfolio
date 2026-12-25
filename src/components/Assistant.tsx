@@ -21,7 +21,8 @@ function AiIcon() {
     </svg>
   );
 }
-const SEP = "\u241E";
+const SEP = "\u241E"; // sépare le texte de la liste des sources
+const RESET = "\u241B"; // le serveur reprend la réponse sur un autre fournisseur : on efface le début affiché
 
 export function Assistant() {
   const [open, setOpen] = useState(false);
@@ -52,13 +53,13 @@ export function Assistant() {
     const patch = (content: string, sources?: string[]) =>
       setMsgs((m) => [...m.slice(0, -1), { role: "assistant", content, sources }]);
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 45_000);
+    const timer = setTimeout(() => ctrl.abort(), 65_000);
     try {
       const res = await fetch("/api/assistant", {
         signal: ctrl.signal,
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ messages: next.slice(-4).map(({ role, content }) => ({ role, content })) }),
       });
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => null);
@@ -71,7 +72,8 @@ export function Assistant() {
           const { value, done } = await reader.read();
           if (done) break;
           acc += dec.decode(value, { stream: true });
-          const [text2, src] = acc.split(SEP);
+          const k = acc.lastIndexOf(RESET);
+          const [text2, src] = (k >= 0 ? acc.slice(k + 1) : acc).split(SEP);
           let sources: string[] | undefined;
           try {
             sources = src ? JSON.parse(src) : undefined;
@@ -136,6 +138,7 @@ export function Assistant() {
                               {children}
                             </a>
                           ),
+                          img: () => null, // jamais d'image externe dans une réponse
                           table: ({ children }) => (
                             <div className="ai-table">
                               <table>{children}</table>
